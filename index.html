@@ -326,7 +326,6 @@
 
   </main>
 
-  <!-- Modal de Ficha y Descarga Directa de Obra -->
   <div id="series-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
     <div class="bg-panel border border-border rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="p-4 sm:p-6 border-b border-border flex items-start justify-between gap-4 bg-surface">
@@ -353,7 +352,6 @@
     </div>
   </div>
 
-  <!-- Modal de Historial -->
   <div id="history-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
     <div class="bg-panel border border-border rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="p-4 sm:p-5 border-b border-border flex items-center justify-between bg-surface">
@@ -369,7 +367,6 @@
     </div>
   </div>
 
-  <!-- Visor Fullscreen -->
   <div id="reader-overlay" class="fixed inset-0 z-50 hidden bg-black flex flex-col">
     <div id="reader-top-bar" class="fixed top-0 inset-x-0 z-20 bg-obsidian/92 backdrop-blur-md border-b border-border/80 px-3 sm:px-6 h-14 flex items-center justify-between gap-2 transition-transform duration-300">
       <div class="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -715,7 +712,6 @@
       lucide.createIcons();
     }
 
-    // APIs rápidas y 100% abiertas (AniList + Jikan MAL + Kitsu)
     async function searchAniList(query, page = 1) {
       const gql = `
         query ($search: String, $page: Int, $sort: [MediaSort]) {
@@ -967,7 +963,6 @@
       fetchCatalogMultiAPI(term, true);
     }
 
-    // Abre el Hub de Descarga Directa Limpia para la obra seleccionada
     function openOnlineSeries(idx) {
       const item = state.searchResults[idx];
       if (!item) return;
@@ -983,43 +978,42 @@
       document.getElementById('modal-series-desc').textContent = item.description;
 
       const encodedTitle = encodeURIComponent(item.title);
-      const slugTitle = item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
       const directSources = [
         {
-          name: 'Nyaa (Descarga Directa .CBZ / Torrents Limpios)',
-          desc: 'Descarga packs completos por tomos o capítulos en formato .CBZ/.ZIP sin publicidad invasiva.',
-          url: `https://nyaa.si/?f=0&c=3_0&q=${encodedTitle}`,
-          tag: 'Recomendado .CBZ',
+          name: 'ZonaTMO / TuMangaOnline (Catálogo Completo ES)',
+          desc: 'El mayor directorio de mangas y manhwas traducidos al español con múltiples grupos.',
+          url: `https://zonatmo.com/library?_pg=1&title=${encodedTitle}`,
+          tag: 'Top Español',
           color: 'emerald'
         },
         {
-          name: 'Internet Archive (Descarga Directa .CBZ / PDF)',
-          desc: 'Repositorio abierto sin anuncios con descarga directa de colecciones y tomos.',
-          url: `https://archive.org/search?query=${encodedTitle}+manga`,
-          tag: 'Sin Anuncios',
+          name: 'Anna’s Archive (Descarga Directa .CBZ / .EPUB / PDF)',
+          desc: 'Buscador masivo de tomos y volúmenes completos para bajar directo a tu PC o tablet sin torrents.',
+          url: `https://annas-archive.org/search?q=${encodedTitle}`,
+          tag: 'Descarga Directa .CBZ',
           color: 'indigo'
         },
         {
-          name: 'WEBTOON Oficial (Episodios Gratuitos)',
-          desc: 'Búsqueda directa en Webtoon oficial para manhwas originales.',
-          url: `https://www.webtoons.com/es/search?keyword=${encodedTitle}`,
-          tag: 'Webtoon ES',
-          color: 'emerald'
-        },
-        {
-          name: 'MANGA Plus by SHUEISHA (Oficial)',
-          desc: 'Lectura oficial gratuita y sin anuncios invasivos de series Shonen.',
-          url: `https://mangaplus.shueisha.co.jp/search_result?keyword=${encodedTitle}`,
-          tag: 'Oficial',
+          name: 'MangaKatana (Packs ZIP / CBZ por Capítulos)',
+          desc: 'Catálogo gigante en inglés con botón de descarga directa en .ZIP/.CBZ por capítulo o lote.',
+          url: `https://mangakatana.com/?search=${encodedTitle}&search_by=book_name`,
+          tag: 'Lotes .ZIP/.CBZ',
           color: 'amber'
         },
         {
-          name: 'Bato.to (Espejo Multi-Idioma)',
-          desc: 'Búsqueda directa por título para descargar capítulos en español o inglés.',
+          name: 'Bato.to (Multi-Idioma ES / EN)',
+          desc: 'Muy completo en manhwas coreanos, romance, fantasía y shonen en español e inglés.',
           url: `https://bato.to/v3x-search?word=${encodedTitle}`,
-          tag: 'ES / EN',
+          tag: 'Manhwa ES/EN',
           color: 'rose'
+        },
+        {
+          name: 'Weeb Central / MangaSee (Tomos Oficiales HQ)',
+          desc: 'Scans oficiales de máxima resolución de tomos completos sin marcas de agua.',
+          url: `https://weebcentral.com/search?text=${encodedTitle}`,
+          tag: 'Calidad Oficial',
+          color: 'emerald'
         }
       ];
 
@@ -1088,7 +1082,6 @@
       document.getElementById('series-modal').classList.add('hidden');
     }
 
-    // Exportar capítulo a .CBZ
     async function exportPagesAsCbz(pages, fileNameBase) {
       showToast('Generando archivo .CBZ...', 'info');
       const zip = new JSZip();
@@ -1215,7 +1208,6 @@
       refreshOfflineLibraryUI();
     }
 
-    // Lectura Local (.CBZ, .ZIP y Carpetas)
     const dropzone = document.getElementById('local-dropzone');
     ['dragenter', 'dragover'].forEach(evt => {
       dropzone.addEventListener(evt, (e) => {
@@ -1381,7 +1373,6 @@
       document.getElementById('local-library-container').classList.add('hidden');
     }
 
-    // Visor de lectura
     async function openOfflineChapter(chapterKey, startPage = 1) {
       const record = await getOfflineChapter(chapterKey);
       if (!record) {
