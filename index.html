@@ -13,11 +13,8 @@
   <link id="pwa-manifest-link" rel="manifest" href="./manifest.json" />
   <link id="apple-touch-icon-link" rel="apple-touch-icon" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- JSZip para descomprimir y exportar .cbz / .zip -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
@@ -91,7 +88,6 @@
   <!-- ==================== NAVBAR PRINCIPAL ==================== -->
   <header id="main-header" class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Logo -->
       <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="switchTab('servers')">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-orange-500 flex items-center justify-center shadow-lg shadow-rose-500/20">
           <i data-lucide="book-open" class="w-5 h-5 text-white"></i>
@@ -105,7 +101,6 @@
         </div>
       </div>
 
-      <!-- Pestañas de Navegación -->
       <nav class="flex items-center bg-surface p-1 rounded-xl border border-border overflow-x-auto no-scrollbar">
         <button id="tab-btn-servers" onclick="switchTab('servers')" class="tab-btn active flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-accent text-white shadow-sm whitespace-nowrap">
           <i data-lucide="globe" class="w-4 h-4"></i>
@@ -122,7 +117,6 @@
         </button>
       </nav>
 
-      <!-- Botón Instalar PWA e Historial -->
       <div class="flex items-center gap-2 shrink-0">
         <button id="btn-install-pwa" onclick="triggerPwaInstall()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-accent/15 hover:bg-accent/25 border border-accent/40 text-xs font-semibold text-rose-300 transition-colors" title="Instalar como aplicación en tu dispositivo">
           <i data-lucide="smartphone" class="w-3.5 h-3.5 text-accent"></i>
@@ -192,23 +186,22 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 rounded-full">Multi-API Activa</span>
-              <span class="text-xs text-zinc-400">AniList + MyAnimeList (Jikan) + MangaDex</span>
+              <span class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 rounded-full">Multi-Servidor Activo</span>
+              <span class="text-xs text-zinc-400">Comick + MangaDex + AniList + MAL</span>
             </div>
             <h2 class="text-xl sm:text-2xl font-bold text-white">Catálogo Online y Descarga Directa</h2>
-            <p class="text-xs sm:text-sm text-zinc-400">Busca cualquier manga o manhwa en múltiples servidores, lee en línea o descárgalo para leer sin conexión.</p>
+            <p class="text-xs sm:text-sm text-zinc-400">Explora cientos de páginas de mangas y manhwas, lee en línea o descárgalos para leer sin conexión.</p>
           </div>
 
-          <!-- Formulario de Búsqueda -->
           <form onsubmit="handleOnlineSearch(event)" class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
             <div class="relative flex-1 sm:w-72">
               <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
               <input id="online-search-input" type="text" placeholder="Ej: Solo Leveling, One Piece, Berserk..." class="w-full pl-10 pr-4 py-2.5 bg-obsidian border border-border rounded-xl text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-accent transition-colors" />
             </div>
             <select id="online-lang-select" onchange="triggerCurrentSearch()" class="px-3 py-2.5 bg-obsidian border border-border rounded-xl text-sm text-zinc-200 focus:outline-none focus:border-accent">
+              <option value="all">Todos los idiomas</option>
               <option value="es">Español (ES / LA)</option>
               <option value="en">Inglés (EN)</option>
-              <option value="all">Todos los idiomas</option>
             </select>
             <button type="submit" class="px-5 py-2.5 bg-accent hover:bg-accentHover text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 shadow-lg shadow-rose-500/20">
               <i data-lucide="search" class="w-4 h-4"></i>
@@ -217,7 +210,6 @@
           </form>
         </div>
 
-        <!-- Filtros rápidos + Estado de APIs + Demo -->
         <div class="mt-4 pt-4 border-t border-border/70 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="text-zinc-500">Populares:</span>
@@ -238,11 +230,19 @@
         </div>
       </div>
 
-      <!-- Estado de Carga / Mensajes -->
       <div id="servers-status-banner" class="hidden rounded-xl p-4 border text-sm flex items-center justify-between gap-3"></div>
 
       <!-- Grid de Resultados Online -->
       <div id="online-results-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5"></div>
+
+      <!-- Paginación del Catálogo -->
+      <div id="catalog-pagination-bar" class="hidden flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+        <span id="catalog-page-info" class="text-xs text-zinc-400">Mostrando 0 títulos</span>
+        <button id="btn-load-more-catalog" onclick="loadMoreCatalogPage()" class="px-5 py-2.5 rounded-xl bg-panel hover:bg-zinc-800 border border-border text-xs sm:text-sm font-semibold text-white flex items-center gap-2 transition-colors">
+          <i data-lucide="plus-circle" class="w-4 h-4 text-accent"></i>
+          <span>Cargar más mangas y manhwas</span>
+        </button>
+      </div>
     </section>
 
     <!-- ==================== PESTAÑA 2: LECTURA LOCAL ==================== -->
@@ -453,12 +453,11 @@
     </div>
   </div>
 
-  <!-- Toast de Notificaciones -->
   <div id="toast-container" class="fixed bottom-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
     // =========================================================================
-    // 0. CONFIGURACIÓN PWA (MANIFEST + SERVICE WORKER + INSTALACIÓN)
+    // 0. CONFIGURACIÓN PWA
     // =========================================================================
     let deferredInstallPrompt = null;
 
@@ -641,6 +640,9 @@
     const state = {
       activeTab: 'servers',
       searchQuery: '',
+      catalogPage: 1,
+      hasMoreCatalog: true,
+      isLoadingCatalog: false,
       searchResults: [],
       selectedSeries: null,
       modalChapters: [],
@@ -710,30 +712,33 @@
     }
 
     // =========================================================================
-    // 3. UTILIDADES DE RED MULTI-API Y PROXY CORS
+    // 3. UTILIDADES DE RED MULTI-SERVIDOR Y TUNELIZACIÓN CORS
     // =========================================================================
-    async function fetchWithCorsFallback(url, options = {}) {
+    async function fetchJsonSmart(url, options = {}) {
       try {
-        const directRes = await fetch(url, { ...options, signal: AbortSignal.timeout(6500) });
+        const directRes = await fetch(url, { ...options, signal: AbortSignal.timeout(6000) });
         if (directRes.ok) return await directRes.json();
       } catch {}
 
       const proxies = [
+        (u) => `https://api.allorigins.win/get?url=${encodeURIComponent(u)}`,
         (u) => `https://corsproxy.io/?${encodeURIComponent(u)}`,
-        (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
         (u) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`
       ];
 
-      for (const buildProxy of proxies) {
+      for (let i = 0; i < proxies.length; i++) {
         try {
-          const res = await fetch(buildProxy(url), { signal: AbortSignal.timeout(8500) });
-          if (res.ok) {
-            const text = await res.text();
-            return JSON.parse(text);
+          const proxiedUrl = proxies[i](url);
+          const res = await fetch(proxiedUrl, { signal: AbortSignal.timeout(9000) });
+          if (!res.ok) continue;
+          const raw = await res.json();
+          if (i === 0 && raw && typeof raw.contents === 'string') {
+            return JSON.parse(raw.contents);
           }
+          return raw;
         } catch {}
       }
-      throw new Error('No se pudo conectar con el servidor remoto');
+      throw new Error('Servidor remoto no disponible');
     }
 
     function getCoverPlaceholder(title) {
@@ -791,83 +796,53 @@
     }
 
     // =========================================================================
-    // 5. MOTOR DE BÚSQUEDA MULTI-API (ANILIST + JIKAN MAL + MANGADEX)
+    // 5. CATÁLOGO MULTI-SERVIDOR CON PAGINACIÓN (COMICK + MANGADEX + ANILIST + MAL)
     // =========================================================================
-    async function searchAniList(query) {
-      const gql = `
-        query ($search: String, $sort: [MediaSort]) {
-          Page(page: 1, perPage: 20) {
-            media(search: $search, type: MANGA, sort: $sort, isAdult: false) {
-              id
-              title { romaji english native }
-              format
-              countryOfOrigin
-              status
-              description(asHtml: false)
-              coverImage { large medium }
-              averageScore
-            }
-          }
-        }
-      `;
-      const variables = query ? { search: query, sort: ['SEARCH_MATCH', 'POPULARITY_DESC'] } : { sort: ['TRENDING_DESC', 'POPULARITY_DESC'] };
-      const res = await fetch('https://graphql.anilist.co', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ query: gql, variables })
+    async function searchComick(query, page = 1) {
+      const params = new URLSearchParams({
+        page: String(page),
+        limit: '25',
+        tachiyomi: 'true'
       });
-      if (!res.ok) throw new Error('AniList HTTP ' + res.status);
-      const json = await res.json();
-      const media = json?.data?.Page?.media || [];
-      return media.map(m => {
-        const title = m.title.english || m.title.romaji || m.title.native || 'Sin título';
-        const originMap = { KR: 'Manhwa', CN: 'Manhua', JP: 'Manga' };
+      if (query) params.set('q', query);
+      else params.set('sort', 'follow');
+
+      const url = `https://api.comick.fun/v1.0/search?${params.toString()}`;
+      const list = await fetchJsonSmart(url);
+      if (!Array.isArray(list)) return [];
+
+      const countryMap = { kr: 'Manhwa', cn: 'Manhua', jp: 'Manga' };
+      return list.map(m => {
+        const coverFile = m.md_covers?.[0]?.b2key;
+        const cover = coverFile ? `https://meo.comick.pictures/${coverFile}` : getCoverPlaceholder(m.title);
         return {
-          id: `anilist_${m.id}`,
-          rawId: m.id,
-          source: 'AniList',
-          title,
-          altTitle: m.title.romaji || '',
-          type: originMap[m.countryOfOrigin] || 'Manga',
-          status: m.status || 'RELEASING',
-          description: (m.description || 'Sin descripción disponible.').replace(/<[^>]*>/g, ''),
-          cover: m.coverImage?.large || m.coverImage?.medium || getCoverPlaceholder(title),
-          score: m.averageScore ? (m.averageScore / 10).toFixed(1) : null
+          id: `comick_${m.hid || m.id}`,
+          comickHid: m.hid,
+          comickSlug: m.slug,
+          source: 'Comick',
+          title: m.title || 'Sin título',
+          altTitle: m.md_titles?.[0]?.title || m.title || '',
+          type: countryMap[m.country] || 'Manga',
+          status: m.status === 2 ? 'Finalizado' : 'En curso',
+          description: (m.desc || 'Obra disponible con capítulos en Comick.').replace(/<[^>]*>/g, ''),
+          cover,
+          score: m.rating ? Number(m.rating).toFixed(1) : null
         };
       });
     }
 
-    async function searchJikanMAL(query) {
-      const endpoint = query
-        ? `https://api.jikan.moe/v4/manga?q=${encodeURIComponent(query)}&limit=18&sfw=true`
-        : `https://api.jikan.moe/v4/top/manga?filter=bypopularity&limit=18`;
-      const res = await fetch(endpoint);
-      if (!res.ok) throw new Error('Jikan HTTP ' + res.status);
-      const json = await res.json();
-      return (json.data || []).map(m => ({
-        id: `mal_${m.mal_id}`,
-        rawId: m.mal_id,
-        source: 'MyAnimeList',
-        title: m.title_english || m.title,
-        altTitle: m.title,
-        type: m.type || 'Manga',
-        status: m.status || 'Publishing',
-        description: m.synopsis || 'Sin sinopsis disponible.',
-        cover: m.images?.webp?.large_image_url || m.images?.jpg?.large_image_url || getCoverPlaceholder(m.title),
-        score: m.score ? m.score.toFixed(1) : null
-      }));
-    }
-
-    async function searchMangaDex(query) {
+    async function searchMangaDex(query, page = 1) {
+      const offset = (page - 1) * 24;
       const params = new URLSearchParams({
-        limit: '18',
+        limit: '24',
+        offset: String(offset),
         'includes[]': 'cover_art',
         'contentRating[]': 'safe',
         'order[followedCount]': 'desc'
       });
       if (query) params.set('title', query);
       const url = `https://api.mangadex.org/manga?${params.toString()}`;
-      const json = await fetchWithCorsFallback(url);
+      const json = await fetchJsonSmart(url);
       return (json.data || []).map(m => {
         const attr = m.attributes || {};
         const titleObj = attr.title || {};
@@ -895,69 +870,176 @@
       });
     }
 
-    async function fetchCatalogMultiAPI(query = '') {
-      state.searchQuery = query;
+    async function searchAniList(query, page = 1) {
+      const gql = `
+        query ($search: String, $page: Int, $sort: [MediaSort]) {
+          Page(page: $page, perPage: 25) {
+            pageInfo { hasNextPage }
+            media(search: $search, type: MANGA, sort: $sort, isAdult: false) {
+              id
+              title { romaji english native }
+              countryOfOrigin
+              status
+              description(asHtml: false)
+              coverImage { large medium }
+              averageScore
+            }
+          }
+        }
+      `;
+      const variables = query
+        ? { search: query, page, sort: ['SEARCH_MATCH', 'POPULARITY_DESC'] }
+        : { page, sort: ['TRENDING_DESC', 'POPULARITY_DESC'] };
+
+      const res = await fetch('https://graphql.anilist.co', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ query: gql, variables })
+      });
+      if (!res.ok) throw new Error('AniList HTTP ' + res.status);
+      const json = await res.json();
+      const media = json?.data?.Page?.media || [];
+      const originMap = { KR: 'Manhwa', CN: 'Manhua', JP: 'Manga' };
+      return media.map(m => {
+        const title = m.title.english || m.title.romaji || m.title.native || 'Sin título';
+        return {
+          id: `anilist_${m.id}`,
+          rawId: m.id,
+          source: 'AniList',
+          title,
+          altTitle: m.title.romaji || '',
+          type: originMap[m.countryOfOrigin] || 'Manga',
+          status: m.status || 'RELEASING',
+          description: (m.description || 'Sin descripción disponible.').replace(/<[^>]*>/g, ''),
+          cover: m.coverImage?.large || m.coverImage?.medium || getCoverPlaceholder(title),
+          score: m.averageScore ? (m.averageScore / 10).toFixed(1) : null
+        };
+      });
+    }
+
+    async function searchJikanMAL(query, page = 1) {
+      const endpoint = query
+        ? `https://api.jikan.moe/v4/manga?q=${encodeURIComponent(query)}&page=${page}&limit=20&sfw=true`
+        : `https://api.jikan.moe/v4/top/manga?filter=bypopularity&page=${page}&limit=20`;
+      const res = await fetch(endpoint);
+      if (!res.ok) throw new Error('Jikan HTTP ' + res.status);
+      const json = await res.json();
+      return (json.data || []).map(m => ({
+        id: `mal_${m.mal_id}`,
+        rawId: m.mal_id,
+        source: 'MyAnimeList',
+        title: m.title_english || m.title,
+        altTitle: m.title,
+        type: m.type || 'Manga',
+        status: m.status || 'Publishing',
+        description: m.synopsis || 'Sin sinopsis disponible.',
+        cover: m.images?.webp?.large_image_url || m.images?.jpg?.large_image_url || getCoverPlaceholder(m.title),
+        score: m.score ? m.score.toFixed(1) : null
+      }));
+    }
+
+    async function fetchCatalogMultiAPI(query = '', reset = true) {
+      if (state.isLoadingCatalog) return;
+      state.isLoadingCatalog = true;
+
+      if (reset) {
+        state.searchQuery = query;
+        state.catalogPage = 1;
+        state.searchResults = [];
+      }
+
+      const page = state.catalogPage;
       const grid = document.getElementById('online-results-grid');
       const sourceBadge = document.getElementById('api-source-badge');
       const banner = document.getElementById('servers-status-banner');
-      banner.classList.add('hidden');
-      sourceBadge.textContent = 'Consultando APIs...';
+      const paginationBar = document.getElementById('catalog-pagination-bar');
+      const loadMoreBtn = document.getElementById('btn-load-more-catalog');
 
-      grid.innerHTML = Array(10).fill(0).map(() => `
-        <div class="bg-panel border border-border rounded-2xl overflow-hidden animate-pulse-soft">
-          <div class="aspect-[3/4] bg-zinc-800"></div>
-          <div class="p-3 space-y-2">
-            <div class="h-4 bg-zinc-800 rounded w-3/4"></div>
-            <div class="h-3 bg-zinc-800 rounded w-1/2"></div>
+      banner.classList.add('hidden');
+      sourceBadge.textContent = `Cargando página ${page}...`;
+      if (loadMoreBtn) loadMoreBtn.disabled = true;
+
+      if (reset) {
+        grid.innerHTML = Array(10).fill(0).map(() => `
+          <div class="bg-panel border border-border rounded-2xl overflow-hidden animate-pulse-soft">
+            <div class="aspect-[3/4] bg-zinc-800"></div>
+            <div class="p-3 space-y-2">
+              <div class="h-4 bg-zinc-800 rounded w-3/4"></div>
+              <div class="h-3 bg-zinc-800 rounded w-1/2"></div>
+            </div>
           </div>
-        </div>
-      `).join('');
+        `).join('');
+      }
 
       const results = await Promise.allSettled([
-        searchMangaDex(query),
-        searchAniList(query),
-        searchJikanMAL(query)
+        searchComick(query, page),
+        searchMangaDex(query, page),
+        searchAniList(query, page),
+        searchJikanMAL(query, page)
       ]);
 
       const activeSources = [];
-      const merged = [];
+      const incoming = [];
 
       if (results[0].status === 'fulfilled' && results[0].value.length) {
-        activeSources.push('MangaDex');
-        merged.push(...results[0].value);
+        activeSources.push('Comick');
+        incoming.push(...results[0].value);
       }
       if (results[1].status === 'fulfilled' && results[1].value.length) {
-        activeSources.push('AniList');
-        merged.push(...results[1].value);
+        activeSources.push('MangaDex');
+        incoming.push(...results[1].value);
       }
       if (results[2].status === 'fulfilled' && results[2].value.length) {
+        activeSources.push('AniList');
+        incoming.push(...results[2].value);
+      }
+      if (results[3].status === 'fulfilled' && results[3].value.length) {
         activeSources.push('MAL');
-        merged.push(...results[2].value);
+        incoming.push(...results[3].value);
       }
 
-      const seen = new Set();
-      const deduped = [];
-      for (const item of merged) {
+      const existingKeys = new Set(
+        state.searchResults.map(it => it.title.toLowerCase().replace(/[^a-z0-9]/g, ''))
+      );
+
+      let addedCount = 0;
+      for (const item of incoming) {
         const key = item.title.toLowerCase().replace(/[^a-z0-9]/g, '');
-        if (!seen.has(key)) {
-          seen.add(key);
-          deduped.push(item);
+        if (!existingKeys.has(key)) {
+          existingKeys.add(key);
+          state.searchResults.push(item);
+          addedCount++;
         }
       }
 
-      state.searchResults = deduped;
+      state.isLoadingCatalog = false;
+      if (loadMoreBtn) loadMoreBtn.disabled = false;
 
-      if (deduped.length === 0) {
+      if (state.searchResults.length === 0) {
         sourceBadge.textContent = 'Sin resultados';
         banner.className = 'rounded-xl p-4 border border-amber-500/30 bg-amber-500/10 text-amber-200 text-xs flex items-center justify-between';
         banner.innerHTML = `<span>No se encontraron resultados para "${query}". Prueba otro término o abre el Capítulo Demo.</span>`;
         banner.classList.remove('hidden');
+        paginationBar.classList.add('hidden');
         grid.innerHTML = '';
         return;
       }
 
       sourceBadge.textContent = `Conectado: ${activeSources.join(' + ')}`;
-      renderOnlineResultsGrid(deduped);
+      renderOnlineResultsGrid(state.searchResults);
+
+      paginationBar.classList.remove('hidden');
+      document.getElementById('catalog-page-info').textContent = `Mostrando ${state.searchResults.length} obras (Página ${page})`;
+      if (addedCount === 0 && page > 1) {
+        loadMoreBtn.classList.add('hidden');
+      } else {
+        loadMoreBtn.classList.remove('hidden');
+      }
+    }
+
+    function loadMoreCatalogPage() {
+      state.catalogPage += 1;
+      fetchCatalogMultiAPI(state.searchQuery, false);
     }
 
     function renderOnlineResultsGrid(list) {
@@ -985,22 +1067,144 @@
     function handleOnlineSearch(e) {
       e.preventDefault();
       const q = document.getElementById('online-search-input').value.trim();
-      fetchCatalogMultiAPI(q);
+      fetchCatalogMultiAPI(q, true);
     }
 
     function quickSearch(term) {
       document.getElementById('online-search-input').value = term;
-      fetchCatalogMultiAPI(term);
+      fetchCatalogMultiAPI(term, true);
     }
 
     function triggerCurrentSearch() {
       const q = document.getElementById('online-search-input').value.trim();
-      fetchCatalogMultiAPI(q);
+      fetchCatalogMultiAPI(q, true);
     }
 
     // =========================================================================
-    // 6. RESOLUCIÓN DE CAPÍTULOS (PAGINACIÓN COMPLETA) Y DESCARGA OFFLINE
+    // 6. RESOLUCIÓN DE CAPÍTULOS (COMICK + MANGADEX PAGINADO)
     // =========================================================================
+    async function fetchChaptersFromComick(item, langFilter) {
+      let hid = item.comickHid;
+      if (!hid) {
+        const candidates = [item.title, item.altTitle].filter(Boolean);
+        for (const cand of candidates) {
+          try {
+            const found = await fetchJsonSmart(`https://api.comick.fun/v1.0/search?q=${encodeURIComponent(cand)}&limit=3`);
+            if (Array.isArray(found) && found.length > 0 && found[0].hid) {
+              hid = found[0].hid;
+              item.comickHid = hid;
+              break;
+            }
+          } catch {}
+        }
+      }
+      if (!hid) return [];
+
+      const collected = [];
+      let page = 1;
+      const limit = 100;
+
+      while (page <= 10) {
+        const params = new URLSearchParams({
+          limit: String(limit),
+          page: String(page),
+          'chap-order': '1'
+        });
+        if (langFilter && langFilter !== 'all') {
+          params.set('lang', langFilter);
+        }
+        const url = `https://api.comick.fun/comic/${hid}/chapters?${params.toString()}`;
+        const data = await fetchJsonSmart(url);
+        const list = data?.chapters || [];
+        if (list.length === 0) break;
+
+        for (const ch of list) {
+          const chNum = ch.chap || '0';
+          const chTitle = ch.title ? ` — ${ch.title}` : '';
+          collected.push({
+            id: ch.hid,
+            provider: 'comick',
+            chapterKey: `${item.id}__comick_${ch.hid}`,
+            num: String(chNum),
+            numFloat: parseFloat(chNum) || 0,
+            title: `Capítulo ${chNum}${chTitle}`,
+            lang: (ch.lang || 'en').toUpperCase(),
+            group: (ch.group_name && ch.group_name[0]) || 'Comick Scan',
+            pagesCount: ch.images?.length || 0,
+            isDemo: false
+          });
+        }
+
+        if (list.length < limit) break;
+        page += 1;
+      }
+      return collected;
+    }
+
+    async function fetchChaptersFromMangaDex(item, langFilter) {
+      let mdId = item.mangadexId;
+      if (!mdId) {
+        const candidates = [item.title, item.altTitle].filter(Boolean);
+        for (const candidate of candidates) {
+          try {
+            const url = `https://api.mangadex.org/manga?title=${encodeURIComponent(candidate)}&limit=5&order[relevance]=desc`;
+            const mdSearch = await fetchJsonSmart(url);
+            if (mdSearch?.data?.length) {
+              mdId = mdSearch.data[0].id;
+              item.mangadexId = mdId;
+              break;
+            }
+          } catch {}
+        }
+      }
+      if (!mdId) return [];
+
+      const collected = [];
+      const pageSize = 100;
+      let offset = 0;
+      let totalAvailable = Infinity;
+
+      while (offset < totalAvailable && offset < 1000) {
+        const params = new URLSearchParams({
+          limit: String(pageSize),
+          offset: String(offset),
+          'order[chapter]': 'asc',
+          'includes[]': 'scanlation_group'
+        });
+        if (langFilter && langFilter !== 'all') {
+          params.append('translatedLanguage[]', langFilter);
+          if (langFilter === 'es') params.append('translatedLanguage[]', 'es-la');
+        }
+        const feedUrl = `https://api.mangadex.org/manga/${mdId}/feed?${params.toString()}`;
+        const feedJson = await fetchJsonSmart(feedUrl);
+        const batch = feedJson?.data || [];
+        totalAvailable = typeof feedJson?.total === 'number' ? feedJson.total : batch.length;
+
+        for (const ch of batch) {
+          const attr = ch.attributes || {};
+          const chNum = attr.chapter || '0';
+          const chTitle = attr.title ? ` — ${attr.title}` : '';
+          const group = (ch.relationships || []).find(r => r.type === 'scanlation_group')?.attributes?.name || 'MangaDex';
+          collected.push({
+            id: ch.id,
+            provider: 'mangadex',
+            chapterKey: `${item.id}__md_${ch.id}`,
+            num: chNum,
+            numFloat: parseFloat(chNum) || 0,
+            title: `Capítulo ${chNum}${chTitle}`,
+            lang: (attr.translatedLanguage || 'es').toUpperCase(),
+            group,
+            pagesCount: attr.pages || 0,
+            isDemo: false
+          });
+        }
+
+        if (batch.length < pageSize) break;
+        offset += pageSize;
+      }
+      return collected;
+    }
+
     async function openOnlineSeries(idx) {
       const item = state.searchResults[idx];
       if (!item) return;
@@ -1019,83 +1223,26 @@
       document.getElementById('modal-chapters-list').innerHTML = `
         <div class="py-10 text-center text-xs text-zinc-400 flex flex-col items-center gap-2">
           <div class="w-7 h-7 border-2 border-accent border-t-transparent rounded-full animate-spin"></div>
-          <span>Conectando con servidores de capítulos...</span>
+          <span>Consultando Comick y MangaDex en paralelo...</span>
         </div>
       `;
       document.getElementById('series-modal').classList.remove('hidden');
 
-      let mdId = item.mangadexId;
-      if (!mdId) {
-        const candidates = [item.title, item.altTitle].filter(Boolean);
-        for (const candidate of candidates) {
-          try {
-            const url = `https://api.mangadex.org/manga?title=${encodeURIComponent(candidate)}&limit=5&order[relevance]=desc`;
-            const mdSearch = await fetchWithCorsFallback(url);
-            if (mdSearch?.data?.length) {
-              mdId = mdSearch.data[0].id;
-              break;
-            }
-          } catch {}
-        }
-      }
-
+      const selectedLang = document.getElementById('online-lang-select').value;
       let chapters = [];
-      if (mdId) {
-        const selectedLang = document.getElementById('online-lang-select').value;
 
-        async function fetchAllFeedChapters(langFilter) {
-          const collected = [];
-          const pageSize = 100;
-          let offset = 0;
-          let totalAvailable = Infinity;
-
-          while (offset < totalAvailable && offset < 1000) {
-            const params = new URLSearchParams({
-              limit: String(pageSize),
-              offset: String(offset),
-              'order[chapter]': 'asc',
-              'includes[]': 'scanlation_group'
-            });
-            if (langFilter && langFilter !== 'all') {
-              params.append('translatedLanguage[]', langFilter);
-              if (langFilter === 'es') {
-                params.append('translatedLanguage[]', 'es-la');
-              }
-            }
-            const feedUrl = `https://api.mangadex.org/manga/${mdId}/feed?${params.toString()}`;
-            const feedJson = await fetchWithCorsFallback(feedUrl);
-            const batch = feedJson?.data || [];
-            totalAvailable = typeof feedJson?.total === 'number' ? feedJson.total : batch.length;
-
-            for (const ch of batch) {
-              const attr = ch.attributes || {};
-              const chNum = attr.chapter || '0';
-              const chTitle = attr.title ? ` — ${attr.title}` : '';
-              const group = (ch.relationships || []).find(r => r.type === 'scanlation_group')?.attributes?.name || 'Scanlation';
-              collected.push({
-                id: ch.id,
-                chapterKey: `${item.id}__${ch.id}`,
-                num: chNum,
-                numFloat: parseFloat(chNum) || 0,
-                title: `Capítulo ${chNum}${chTitle}`,
-                lang: (attr.translatedLanguage || 'es').toUpperCase(),
-                group,
-                pagesCount: attr.pages || 0,
-                isDemo: false
-              });
-            }
-
-            if (batch.length < pageSize) break;
-            offset += pageSize;
-          }
-
-          return collected;
+      try {
+        chapters = await fetchChaptersFromComick(item, selectedLang);
+        if (chapters.length === 0 && selectedLang !== 'all') {
+          chapters = await fetchChaptersFromComick(item, 'all');
         }
+      } catch {}
 
+      if (chapters.length === 0) {
         try {
-          chapters = await fetchAllFeedChapters(selectedLang);
+          chapters = await fetchChaptersFromMangaDex(item, selectedLang);
           if (chapters.length === 0 && selectedLang !== 'all') {
-            chapters = await fetchAllFeedChapters('all');
+            chapters = await fetchChaptersFromMangaDex(item, 'all');
           }
         } catch {}
       }
@@ -1107,8 +1254,8 @@
         document.getElementById('modal-chapters-count').textContent = '0 capítulos públicos encontrados';
         document.getElementById('modal-chapters-list').innerHTML = `
           <div class="py-8 px-4 text-center space-y-3 bg-surface border border-border rounded-xl">
-            <p class="text-sm font-semibold text-white">No hay capítulos cargados en MangaDex para esta obra</p>
-            <p class="text-xs text-zinc-400 max-w-md mx-auto">Esta ficha proviene del catálogo de metadatos o no tiene capítulos subidos en ese idioma. Puedes probar otra obra o abrir el Capítulo Demo.</p>
+            <p class="text-sm font-semibold text-white">No hay capítulos públicos disponibles en los servidores conectados</p>
+            <p class="text-xs text-zinc-400 max-w-md mx-auto">Esta obra puede estar licenciada o no tener capítulos subidos en Comick ni MangaDex. Puedes probar otra serie o abrir el Capítulo Demo.</p>
             <button type="button" onclick="closeSeriesModal(); launchDemoChapter();" class="px-4 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-indigo-200 text-xs font-semibold">Abrir Capítulo Demo</button>
           </div>
         `;
@@ -1171,7 +1318,7 @@
     }
 
     // =========================================================================
-    // 7. OBTENCIÓN DE PÁGINAS (ONLINE, DEMO, OFFLINE) Y EXPORTACIÓN .CBZ
+    // 7. OBTENCIÓN DE PÁGINAS (COMICK, MANGADEX, DEMO) Y EXPORTACIÓN .CBZ
     // =========================================================================
     function generateDemoPages(seriesTitle, chapterTitle) {
       const colors = ['#f43f5e', '#8b5cf6', '#06b6d4', '#10b981', '#f59e0b'];
@@ -1196,8 +1343,21 @@
       if (chapterObj.isDemo) {
         return generateDemoPages(seriesTitle, chapterObj.title);
       }
+
+      if (chapterObj.provider === 'comick') {
+        const url = `https://api.comick.fun/chapter/${chapterObj.id}?tachiyomi=true`;
+        const data = await fetchJsonSmart(url);
+        const images = data?.chapter?.images || data?.chapter?.md_images || [];
+        if (!images.length) throw new Error('Capítulo sin imágenes en Comick');
+        return images.map(img => {
+          if (img.url) return img.url;
+          if (img.b2key) return `https://meo.comick.pictures/${img.b2key}`;
+          return '';
+        }).filter(Boolean);
+      }
+
       const atHomeUrl = `https://api.mangadex.org/at-home/server/${chapterObj.id}`;
-      const data = await fetchWithCorsFallback(atHomeUrl);
+      const data = await fetchJsonSmart(atHomeUrl);
       const baseUrl = data.baseUrl;
       const hash = data.chapter?.hash;
       const files = data.chapter?.dataSaver?.length ? data.chapter.dataSaver : data.chapter?.data;
@@ -1853,14 +2013,15 @@
         title: state.reader.seriesTitle,
         cover: state.reader.seriesCover
       };
-      const chObj = {
+      const curCh = state.reader.chaptersList[state.reader.currentChapterIndex] || {
         id: state.reader.chapterId,
+        provider: 'mangadex',
         chapterKey: `${state.reader.seriesId}__${state.reader.chapterId}`,
         num: state.reader.chapterNum,
         title: state.reader.chapterTitle,
         isDemo: state.reader.chapterId.startsWith('demo_')
       };
-      const ok = await downloadAndStoreChapter(seriesObj, chObj, btn);
+      const ok = await downloadAndStoreChapter(seriesObj, curCh, btn);
       if (ok) {
         state.reader.isOfflineSaved = true;
         document.getElementById('reader-offline-pill').classList.remove('hidden');
@@ -1974,7 +2135,7 @@
       lucide.createIcons();
       renderContinueReading();
       await refreshOfflineCacheMap();
-      fetchCatalogMultiAPI('');
+      fetchCatalogMultiAPI('', true);
     });
   </script>
 </body>
