@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>KuroReader — Lector de Manga y Manhwa PWA</title>
-  <meta name="description" content="Lector PWA de Manga y Manhwa con soporte offline, descarga CBZ, lectura local y catálogo online multi-API." />
+  <title>KuroReader — Buscador, Descarga Directa y Lector Manga/Manhwa PWA</title>
+  <meta name="description" content="Buscador rápido de mangas y manhwas con descarga directa sin publicidad, almacenamiento offline y lector de archivos CBZ." />
   <meta name="theme-color" content="#09090b" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -96,22 +96,22 @@
             <h1 class="font-extrabold text-lg tracking-tight text-white leading-none">Kuro<span class="text-accent">Reader</span></h1>
             <span id="offline-indicator" class="hidden text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">Offline</span>
           </div>
-          <p class="text-[11px] text-zinc-400 mt-0.5">Manga y Manhwa Hub</p>
+          <p class="text-[11px] text-zinc-400 mt-0.5">Buscador y Descarga Directa</p>
         </div>
       </div>
 
       <nav class="flex items-center bg-surface p-1 rounded-xl border border-border overflow-x-auto no-scrollbar">
         <button id="tab-btn-servers" onclick="switchTab('servers')" class="tab-btn active flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-accent text-white shadow-sm whitespace-nowrap">
-          <i data-lucide="globe" class="w-4 h-4"></i>
-          <span>Servidores Online</span>
+          <i data-lucide="search" class="w-4 h-4"></i>
+          <span>Buscador & Descarga</span>
         </button>
         <button id="tab-btn-local" onclick="switchTab('local')" class="tab-btn flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white transition-all whitespace-nowrap">
           <i data-lucide="folder-open" class="w-4 h-4"></i>
-          <span>Lectura Local</span>
+          <span>Lector .CBZ / Local</span>
         </button>
         <button id="tab-btn-downloads" onclick="switchTab('downloads')" class="tab-btn flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white transition-all whitespace-nowrap">
           <i data-lucide="download-cloud" class="w-4 h-4"></i>
-          <span>Descargas / Offline</span>
+          <span>Mis Descargas</span>
           <span id="offline-badge" class="hidden ml-1 px-1.5 py-0.5 text-[10px] font-bold bg-emerald-500/20 text-emerald-400 rounded-full border border-emerald-500/30">0</span>
         </button>
       </nav>
@@ -181,22 +181,23 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 rounded-full">Multi-Servidor Activo</span>
-              <span class="text-xs text-zinc-400">Comick + MangaDex + AniList + MAL</span>
+              <span class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 rounded-full">0% Publicidad • Buscador Instantáneo</span>
+              <span class="text-xs text-zinc-400">AniList + MyAnimeList + Kitsu + Descarga Directa</span>
             </div>
-            <h2 class="text-xl sm:text-2xl font-bold text-white">Catálogo Online y Descarga Directa</h2>
-            <p class="text-xs sm:text-sm text-zinc-400">Explora cientos de páginas de mangas y manhwas, lee en línea o descárgalos para leer sin conexión.</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-white">Buscador de Mangas y Manhwas</h2>
+            <p class="text-xs sm:text-sm text-zinc-400">Busca cualquier obra, filtra por Manga o Manhwa, obtén enlaces de descarga directa limpia y abre tus capítulos al instante.</p>
           </div>
 
           <form onsubmit="handleOnlineSearch(event)" class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
             <div class="relative flex-1 sm:w-72">
               <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input id="online-search-input" type="text" placeholder="Ej: Solo Leveling, One Piece, Berserk..." class="w-full pl-10 pr-4 py-2.5 bg-obsidian border border-border rounded-xl text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-accent transition-colors" />
+              <input id="online-search-input" type="text" placeholder="Ej: Solo Leveling, Berserk, Tower of God..." class="w-full pl-10 pr-4 py-2.5 bg-obsidian border border-border rounded-xl text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-accent transition-colors" />
             </div>
-            <select id="online-lang-select" onchange="triggerCurrentSearch()" class="px-3 py-2.5 bg-obsidian border border-border rounded-xl text-sm text-zinc-200 focus:outline-none focus:border-accent">
-              <option value="all">Todos los idiomas</option>
-              <option value="es">Español (ES / LA)</option>
-              <option value="en">Inglés (EN)</option>
+            <select id="online-format-select" onchange="applyFormatFilter()" class="px-3 py-2.5 bg-obsidian border border-border rounded-xl text-sm text-zinc-200 focus:outline-none focus:border-accent">
+              <option value="ALL">Todos (Manga/Manhwa)</option>
+              <option value="Manhwa">Solo Manhwa (Corea)</option>
+              <option value="Manga">Solo Manga (Japón)</option>
+              <option value="Manhua">Solo Manhua (China)</option>
             </select>
             <button type="submit" class="px-5 py-2.5 bg-accent hover:bg-accentHover text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 shadow-lg shadow-rose-500/20">
               <i data-lucide="search" class="w-4 h-4"></i>
@@ -209,17 +210,17 @@
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="text-zinc-500">Populares:</span>
             <button type="button" onclick="quickSearch('Solo Leveling')" class="px-2.5 py-1 rounded-lg bg-obsidian hover:bg-zinc-800 border border-border text-zinc-300 transition-colors">Solo Leveling</button>
-            <button type="button" onclick="quickSearch('Tower of God')" class="px-2.5 py-1 rounded-lg bg-obsidian hover:bg-zinc-800 border border-border text-zinc-300 transition-colors">Tower of God</button>
             <button type="button" onclick="quickSearch('Omniscient Reader')" class="px-2.5 py-1 rounded-lg bg-obsidian hover:bg-zinc-800 border border-border text-zinc-300 transition-colors">Omniscient Reader</button>
-            <button type="button" onclick="quickSearch('Chainsaw Man')" class="px-2.5 py-1 rounded-lg bg-obsidian hover:bg-zinc-800 border border-border text-zinc-300 transition-colors">Chainsaw Man</button>
+            <button type="button" onclick="quickSearch('Tower of God')" class="px-2.5 py-1 rounded-lg bg-obsidian hover:bg-zinc-800 border border-border text-zinc-300 transition-colors">Tower of God</button>
+            <button type="button" onclick="quickSearch('Berserk')" class="px-2.5 py-1 rounded-lg bg-obsidian hover:bg-zinc-800 border border-border text-zinc-300 transition-colors">Berserk</button>
             <button type="button" onclick="quickSearch('Hunter x Hunter')" class="px-2.5 py-1 rounded-lg bg-obsidian hover:bg-zinc-800 border border-border text-zinc-300 transition-colors">Hunter x Hunter</button>
           </div>
 
           <div class="flex items-center gap-2">
             <span id="api-source-badge" class="text-[11px] px-2.5 py-1 rounded-lg bg-zinc-900 border border-border text-zinc-400">Listo</span>
-            <button type="button" onclick="launchDemoChapter()" class="px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-              <span>Capítulo Demo</span>
+            <button type="button" onclick="switchTab('local')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+              <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+              <span>Abrir .CBZ Descargado</span>
             </button>
           </div>
         </div>
@@ -232,7 +233,7 @@
         <span id="catalog-page-info" class="text-xs text-zinc-400">Mostrando 0 títulos</span>
         <button id="btn-load-more-catalog" onclick="loadMoreCatalogPage()" class="px-5 py-2.5 rounded-xl bg-panel hover:bg-zinc-800 border border-border text-xs sm:text-sm font-semibold text-white flex items-center gap-2 transition-colors">
           <i data-lucide="plus-circle" class="w-4 h-4 text-accent"></i>
-          <span>Cargar más mangas y manhwas</span>
+          <span>Cargar más resultados</span>
         </button>
       </div>
     </section>
@@ -243,9 +244,9 @@
           <div class="w-12 h-12 rounded-2xl bg-accent/15 border border-accent/30 flex items-center justify-center mx-auto">
             <i data-lucide="hard-drive" class="w-6 h-6 text-accent"></i>
           </div>
-          <h2 class="text-xl sm:text-2xl font-bold text-white">Lector de Archivos Locales</h2>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Visor Limpio Sin Publicidad (.CBZ, .ZIP y Carpetas)</h2>
           <p class="text-xs sm:text-sm text-zinc-400">
-            Carga carpetas con imágenes (<code class="text-zinc-300">.jpg, .png, .webp</code>) o archivos comprimidos (<code class="text-zinc-300">.cbz, .zip</code>). Todo se procesa localmente sin subir nada a internet.
+            Arrastra tus archivos <code class="text-zinc-300">.cbz</code>, <code class="text-zinc-300">.zip</code> o carpetas con imágenes (<code class="text-zinc-300">.jpg, .png, .webp</code>). También puedes guardarlos permanentemente en <strong>Mis Descargas</strong> para leer offline sin volver a cargarlos.
           </p>
         </div>
 
@@ -260,17 +261,17 @@
               </div>
             </div>
             <div>
-              <p class="text-sm sm:text-base font-semibold text-white">Arrastra aquí tus carpetas, imágenes o archivos .CBZ</p>
-              <p class="text-xs text-zinc-500 mt-1">Si seleccionas una carpeta con múltiples capítulos, se agruparán automáticamente</p>
+              <p class="text-sm sm:text-base font-semibold text-white">Arrastra aquí tus archivos .CBZ, .ZIP o carpetas de capítulos</p>
+              <p class="text-xs text-zinc-500 mt-1">Lectura 100% privada en tu navegador, cero anuncios y orden automático de páginas</p>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-              <button type="button" onclick="document.getElementById('local-folder-input').click()" class="px-4 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors shadow-lg shadow-rose-500/20">
-                <i data-lucide="folder-plus" class="w-4 h-4"></i>
-                <span>Seleccionar Carpeta</span>
+              <button type="button" onclick="document.getElementById('local-files-input').click()" class="px-4 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors shadow-lg shadow-rose-500/20">
+                <i data-lucide="file-archive" class="w-4 h-4"></i>
+                <span>Seleccionar .CBZ / .ZIP / Imágenes</span>
               </button>
-              <button type="button" onclick="document.getElementById('local-files-input').click()" class="px-4 py-2.5 rounded-xl bg-surface hover:bg-zinc-800 border border-border text-zinc-200 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors">
-                <i data-lucide="file-archive" class="w-4 h-4 text-amber-400"></i>
-                <span>Archivos .CBZ o Imágenes</span>
+              <button type="button" onclick="document.getElementById('local-folder-input').click()" class="px-4 py-2.5 rounded-xl bg-surface hover:bg-zinc-800 border border-border text-zinc-200 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors">
+                <i data-lucide="folder-plus" class="w-4 h-4 text-amber-400"></i>
+                <span>Seleccionar Carpeta Completa</span>
               </button>
             </div>
           </div>
@@ -278,12 +279,18 @@
       </div>
 
       <div id="local-library-container" class="hidden space-y-4">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 id="local-series-title" class="text-lg font-bold text-white">Biblioteca Cargada</h3>
             <p id="local-series-subtitle" class="text-xs text-zinc-400">0 capítulos detectados</p>
           </div>
-          <button onclick="clearLocalLibrary()" class="px-3 py-1.5 rounded-lg bg-surface hover:bg-zinc-800 border border-border text-xs text-zinc-300">Limpiar lista</button>
+          <div class="flex items-center gap-2">
+            <button onclick="saveAllLocalChaptersOffline()" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-semibold text-emerald-300 flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Guardar todos en Mis Descargas</span>
+            </button>
+            <button onclick="clearLocalLibrary()" class="px-3 py-1.5 rounded-lg bg-surface hover:bg-zinc-800 border border-border text-xs text-zinc-300">Limpiar lista</button>
+          </div>
         </div>
         <div id="local-chapters-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
@@ -296,8 +303,8 @@
             <span class="px-2.5 py-0.5 text-[11px] font-bold uppercase bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 rounded-full">Almacenamiento Local IndexedDB</span>
             <span id="storage-usage-text" class="text-xs text-zinc-400">Calculando espacio...</span>
           </div>
-          <h2 class="text-xl font-bold text-white">Capítulos Guardados Sin Conexión</h2>
-          <p class="text-xs sm:text-sm text-zinc-400">Lee tus capítulos descargados aunque no tengas internet, o expórtalos como archivo <code class="text-zinc-200">.CBZ</code> para llevarlos a cualquier dispositivo.</p>
+          <h2 class="text-xl font-bold text-white">Mis Descargas Guardadas (Offline)</h2>
+          <p class="text-xs sm:text-sm text-zinc-400">Tus capítulos guardados permanecen disponibles incluso si cierras el navegador o te quedas sin internet.</p>
         </div>
         <button onclick="clearAllOfflineDownloads()" class="px-4 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-semibold flex items-center gap-2 self-start sm:self-center">
           <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -309,9 +316,9 @@
         <div class="w-12 h-12 rounded-2xl bg-zinc-800 flex items-center justify-center mx-auto">
           <i data-lucide="cloud-off" class="w-6 h-6 text-zinc-400"></i>
         </div>
-        <h3 class="text-base font-bold text-white">Aún no tienes capítulos descargados</h3>
-        <p class="text-xs text-zinc-400 max-w-md mx-auto">Abre cualquier obra en la pestaña <strong>Servidores Online</strong> y presiona el botón <strong>Descargar</strong> junto a los capítulos que quieras guardar para leer sin conexión.</p>
-        <button onclick="switchTab('servers')" class="px-4 py-2 rounded-xl bg-accent hover:bg-accentHover text-white text-xs font-semibold">Explorar Catálogo Online</button>
+        <h3 class="text-base font-bold text-white">Aún no tienes capítulos guardados aquí</h3>
+        <p class="text-xs text-zinc-400 max-w-md mx-auto">Abre tus archivos <strong>.CBZ</strong> o carpetas en la pestaña <strong>Lector .CBZ / Local</strong> y guárdalos aquí para tener tu biblioteca siempre lista sin internet.</p>
+        <button onclick="switchTab('local')" class="px-4 py-2 rounded-xl bg-accent hover:bg-accentHover text-white text-xs font-semibold">Cargar Archivos .CBZ</button>
       </div>
 
       <div id="offline-series-list" class="space-y-4"></div>
@@ -319,46 +326,34 @@
 
   </main>
 
+  <!-- Modal de Ficha y Descarga Directa de Obra -->
   <div id="series-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-    <div class="bg-panel border border-border rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="p-4 sm:p-5 border-b border-border flex items-start justify-between gap-4 bg-surface">
-        <div class="flex gap-4">
-          <img id="modal-series-cover" src="" alt="Portada" class="w-20 h-28 sm:w-24 sm:h-36 object-cover rounded-xl border border-border bg-obsidian shrink-0" />
-          <div class="space-y-1.5">
+    <div class="bg-panel border border-border rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 sm:p-6 border-b border-border flex items-start justify-between gap-4 bg-surface">
+        <div class="flex flex-col sm:flex-row gap-4 sm:gap-5">
+          <img id="modal-series-cover" src="" alt="Portada" class="w-24 h-36 sm:w-28 sm:h-40 object-cover rounded-xl border border-border bg-obsidian shrink-0 shadow-lg" />
+          <div class="space-y-2">
             <div class="flex flex-wrap items-center gap-2">
               <span id="modal-series-badge" class="px-2 py-0.5 text-[10px] font-bold uppercase rounded bg-accent/20 text-accent">Manga</span>
               <span id="modal-series-source" class="px-2 py-0.5 text-[10px] font-medium rounded bg-zinc-800 text-zinc-300">API</span>
               <span id="modal-series-status" class="text-xs text-zinc-400">En curso</span>
+              <span id="modal-series-chapters-info" class="text-xs font-semibold text-emerald-400"></span>
             </div>
-            <h3 id="modal-series-title" class="text-lg sm:text-xl font-bold text-white leading-snug">Título de la Obra</h3>
-            <p id="modal-series-desc" class="text-xs text-zinc-400 line-clamp-3 max-w-2xl">Descripción...</p>
+            <h3 id="modal-series-title" class="text-lg sm:text-2xl font-bold text-white leading-snug">Título de la Obra</h3>
+            <p id="modal-series-alt" class="text-xs text-zinc-400"></p>
+            <p id="modal-series-desc" class="text-xs text-zinc-300 leading-relaxed max-w-2xl max-h-24 overflow-y-auto pr-1">Descripción...</p>
           </div>
         </div>
-        <button onclick="closeSeriesModal()" class="p-2 rounded-xl bg-obsidian hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors">
+        <button onclick="closeSeriesModal()" class="p-2 rounded-xl bg-obsidian hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors shrink-0">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <div class="px-4 sm:px-5 py-3 bg-obsidian/60 border-b border-border flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span id="modal-chapters-count" class="text-xs font-semibold text-zinc-300">Cargando capítulos...</span>
-          <button id="btn-download-batch" onclick="downloadFirstChaptersBatch()" class="hidden px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 text-[11px] font-semibold flex items-center gap-1 transition-colors">
-            <i data-lucide="download" class="w-3 h-3"></i>
-            <span>Descargar primeros 3</span>
-          </button>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="toggleChapterSort()" class="px-2.5 py-1 rounded-lg bg-surface hover:bg-zinc-800 border border-border text-xs text-zinc-300 flex items-center gap-1.5">
-            <i data-lucide="arrow-up-down" class="w-3.5 h-3.5"></i>
-            <span id="sort-order-label">Orden: Ascendente</span>
-          </button>
-        </div>
-      </div>
-
-      <div id="modal-chapters-list" class="p-4 sm:p-5 overflow-y-auto space-y-2 flex-1"></div>
+      <div id="modal-download-hub" class="p-4 sm:p-6 overflow-y-auto space-y-5 flex-1"></div>
     </div>
   </div>
 
+  <!-- Modal de Historial -->
   <div id="history-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
     <div class="bg-panel border border-border rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="p-4 sm:p-5 border-b border-border flex items-center justify-between bg-surface">
@@ -374,6 +369,7 @@
     </div>
   </div>
 
+  <!-- Visor Fullscreen -->
   <div id="reader-overlay" class="fixed inset-0 z-50 hidden bg-black flex flex-col">
     <div id="reader-top-bar" class="fixed top-0 inset-x-0 z-20 bg-obsidian/92 backdrop-blur-md border-b border-border/80 px-3 sm:px-6 h-14 flex items-center justify-between gap-2 transition-transform duration-300">
       <div class="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -395,7 +391,7 @@
           <span class="hidden md:inline">Guardar Offline</span>
         </button>
 
-        <button onclick="exportCurrentReaderChapterCbz()" class="px-2.5 py-1.5 rounded-lg bg-surface hover:bg-zinc-800 border border-border text-xs font-medium text-zinc-200 flex items-center gap-1.5" title="Descargar archivo .CBZ">
+        <button onclick="exportCurrentReaderChapterCbz()" class="px-2.5 py-1.5 rounded-lg bg-surface hover:bg-zinc-800 border border-border text-xs font-medium text-zinc-200 flex items-center gap-1.5" title="Exportar archivo .CBZ">
           <i data-lucide="file-archive" class="w-3.5 h-3.5 text-amber-400"></i>
           <span class="hidden lg:inline">.CBZ</span>
         </button>
@@ -414,10 +410,6 @@
     </div>
 
     <div id="reader-scroll-container" class="flex-1 overflow-y-auto pt-14 pb-16 relative bg-black" onclick="handleReaderCanvasClick(event)">
-      <div id="reader-loading" class="hidden h-full flex flex-col items-center justify-center gap-3 text-zinc-400 p-6">
-        <div class="w-10 h-10 border-4 border-accent border-t-transparent rounded-full animate-spin"></div>
-        <p id="reader-loading-text" class="text-sm font-medium">Cargando páginas del capítulo...</p>
-      </div>
       <div id="reader-pages-wrapper" class="mx-auto transition-all duration-200" style="max-width: 820px;"></div>
     </div>
 
@@ -443,8 +435,6 @@
   <div id="toast-container" class="fixed bottom-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
-    const APPS_SCRIPT_PROXY = 'https://script.google.com/macros/s/AKfycbylwUzRpdDmwCbLLygrXIJd7liV6-mINt4wl36H5pBANQ4CUeFI40-6gkbX5ia4ldxt/exec';
-
     let deferredInstallPrompt = null;
 
     function initPwaSupport() {
@@ -468,9 +458,9 @@
 
       if (!isHttpHost) {
         const manifestObj = {
-          name: 'KuroReader — Manga y Manhwa PWA',
+          name: 'KuroReader — Buscador y Lector Manga/Manhwa',
           short_name: 'KuroReader',
-          description: 'Lector PWA de Manga y Manhwa con soporte offline, descarga CBZ y catálogo multi-API.',
+          description: 'Buscador limpio de mangas y manhwas con descarga directa y visor CBZ.',
           start_url: window.location.href,
           display: 'standalone',
           background_color: '#09090b',
@@ -516,7 +506,7 @@
         const ind = document.getElementById('offline-indicator');
         if (!navigator.onLine) {
           ind?.classList.remove('hidden');
-          showToast('Sin conexión: puedes leer tus capítulos descargados y archivos locales.', 'warning');
+          showToast('Sin conexión: puedes leer tus capítulos descargados y archivos .CBZ.', 'warning');
         } else {
           ind?.classList.add('hidden');
         }
@@ -614,25 +604,22 @@
     }
 
     const STORAGE_KEY_HISTORY = 'kuroreader_history_v2';
-    const STORAGE_KEY_READ_CHAPTERS = 'kuroreader_read_chapters_v2';
     const STORAGE_KEY_PREFS = 'kuroreader_prefs_v2';
 
     const state = {
       activeTab: 'servers',
       searchQuery: '',
       catalogPage: 1,
-      hasMoreCatalog: true,
       isLoadingCatalog: false,
+      allCatalogResults: [],
       searchResults: [],
       selectedSeries: null,
-      modalChapters: [],
-      sortAscending: true,
       localSeriesName: 'Lectura Local',
       localChapters: [],
       offlineChaptersMap: {},
       reader: {
         isOpen: false,
-        sourceType: 'online',
+        sourceType: 'local',
         seriesId: '',
         seriesTitle: '',
         seriesCover: '',
@@ -675,42 +662,6 @@
       if (history.length > 40) history = history.slice(0, 40);
       localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history));
       renderContinueReading();
-    }
-
-    function getReadChaptersMap() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY_READ_CHAPTERS) || '{}'); }
-      catch { return {}; }
-    }
-
-    function markChapterAsRead(seriesId, chapterId) {
-      const map = getReadChaptersMap();
-      if (!map[seriesId]) map[seriesId] = [];
-      if (!map[seriesId].includes(chapterId)) {
-        map[seriesId].push(chapterId);
-        localStorage.setItem(STORAGE_KEY_READ_CHAPTERS, JSON.stringify(map));
-      }
-    }
-
-    async function fetchJsonSmart(url, options = {}) {
-      const tryParseJson = async (response) => {
-        const text = await response.text();
-        const trimmed = text.trim();
-        if (!response.ok || trimmed.startsWith('<')) {
-          throw new Error('Respuesta no JSON o bloqueada');
-        }
-        return JSON.parse(trimmed);
-      };
-
-      if (APPS_SCRIPT_PROXY && APPS_SCRIPT_PROXY.startsWith('http')) {
-        try {
-          const gasUrl = `${APPS_SCRIPT_PROXY}?url=${encodeURIComponent(url)}`;
-          const res = await fetch(gasUrl, { signal: AbortSignal.timeout(12000) });
-          return await tryParseJson(res);
-        } catch {}
-      }
-
-      const directRes = await fetch(url, { ...options, signal: AbortSignal.timeout(6500) });
-      return await tryParseJson(directRes);
     }
 
     function getCoverPlaceholder(title) {
@@ -764,78 +715,7 @@
       lucide.createIcons();
     }
 
-    async function searchComick(query, page = 1) {
-      const params = new URLSearchParams({
-        page: String(page),
-        limit: '25',
-        tachiyomi: 'true'
-      });
-      if (query) params.set('q', query);
-      else params.set('sort', 'follow');
-
-      const url = `https://api.comick.fun/v1.0/search?${params.toString()}`;
-      const list = await fetchJsonSmart(url);
-      if (!Array.isArray(list)) return [];
-
-      const countryMap = { kr: 'Manhwa', cn: 'Manhua', jp: 'Manga' };
-      return list.map(m => {
-        const coverFile = m.md_covers?.[0]?.b2key;
-        const cover = coverFile ? `https://meo.comick.pictures/${coverFile}` : getCoverPlaceholder(m.title);
-        return {
-          id: `comick_${m.hid || m.id}`,
-          comickHid: m.hid,
-          comickSlug: m.slug,
-          source: 'Comick',
-          title: m.title || 'Sin título',
-          altTitle: m.md_titles?.[0]?.title || m.title || '',
-          type: countryMap[m.country] || 'Manga',
-          status: m.status === 2 ? 'Finalizado' : 'En curso',
-          description: (m.desc || 'Obra disponible con capítulos en Comick.').replace(/<[^>]*>/g, ''),
-          cover,
-          score: m.rating ? Number(m.rating).toFixed(1) : null
-        };
-      });
-    }
-
-    async function searchMangaDex(query, page = 1) {
-      const offset = (page - 1) * 24;
-      const params = new URLSearchParams({
-        limit: '24',
-        offset: String(offset),
-        'includes[]': 'cover_art',
-        'contentRating[]': 'safe',
-        'order[followedCount]': 'desc'
-      });
-      if (query) params.set('title', query);
-      const url = `https://api.mangadex.org/manga?${params.toString()}`;
-      const json = await fetchJsonSmart(url);
-      return (json.data || []).map(m => {
-        const attr = m.attributes || {};
-        const titleObj = attr.title || {};
-        const title = titleObj.es || titleObj['es-la'] || titleObj.en || Object.values(titleObj)[0] || 'Sin título';
-        const descObj = attr.description || {};
-        const desc = descObj.es || descObj['es-la'] || descObj.en || 'Sin descripción.';
-        const coverRel = (m.relationships || []).find(r => r.type === 'cover_art');
-        const fileName = coverRel?.attributes?.fileName;
-        const cover = fileName
-          ? `https://uploads.mangadex.org/covers/${m.id}/${fileName}.256.jpg`
-          : getCoverPlaceholder(title);
-        const langOrigin = { ko: 'Manhwa', zh: 'Manhua', ja: 'Manga' };
-        return {
-          id: `md_${m.id}`,
-          mangadexId: m.id,
-          source: 'MangaDex',
-          title,
-          altTitle: titleObj.en || title,
-          type: langOrigin[attr.originalLanguage] || 'Manga',
-          status: attr.status || 'ongoing',
-          description: desc,
-          cover,
-          score: null
-        };
-      });
-    }
-
+    // APIs rápidas y 100% abiertas (AniList + Jikan MAL + Kitsu)
     async function searchAniList(query, page = 1) {
       const gql = `
         query ($search: String, $page: Int, $sort: [MediaSort]) {
@@ -845,9 +725,12 @@
               title { romaji english native }
               countryOfOrigin
               status
+              chapters
+              volumes
               description(asHtml: false)
               coverImage { large medium }
               averageScore
+              siteUrl
             }
           }
         }
@@ -865,19 +748,22 @@
       const json = await res.json();
       const media = json?.data?.Page?.media || [];
       const originMap = { KR: 'Manhwa', CN: 'Manhua', JP: 'Manga' };
+      const statusMap = { RELEASING: 'En publicación', FINISHED: 'Finalizado', HIATUS: 'En pausa', NOT_YET_RELEASED: 'Próximamente' };
       return media.map(m => {
         const title = m.title.english || m.title.romaji || m.title.native || 'Sin título';
         return {
           id: `anilist_${m.id}`,
-          rawId: m.id,
           source: 'AniList',
           title,
           altTitle: m.title.romaji || '',
           type: originMap[m.countryOfOrigin] || 'Manga',
-          status: m.status || 'RELEASING',
-          description: (m.description || 'Sin descripción disponible.').replace(/<[^>]*>/g, ''),
+          status: statusMap[m.status] || m.status || 'En curso',
+          chaptersCount: m.chapters || null,
+          volumesCount: m.volumes || null,
+          description: (m.description || 'Sin sinopsis disponible.').replace(/<[^>]*>/g, ''),
           cover: m.coverImage?.large || m.coverImage?.medium || getCoverPlaceholder(title),
-          score: m.averageScore ? (m.averageScore / 10).toFixed(1) : null
+          score: m.averageScore ? (m.averageScore / 10).toFixed(1) : null,
+          infoUrl: m.siteUrl || `https://anilist.co/manga/${m.id}`
         };
       });
     }
@@ -891,16 +777,47 @@
       const json = await res.json();
       return (json.data || []).map(m => ({
         id: `mal_${m.mal_id}`,
-        rawId: m.mal_id,
         source: 'MyAnimeList',
         title: m.title_english || m.title,
         altTitle: m.title,
-        type: m.type || 'Manga',
+        type: m.type === 'Manhwa' ? 'Manhwa' : m.type === 'Manhua' ? 'Manhua' : 'Manga',
         status: m.status || 'Publishing',
+        chaptersCount: m.chapters || null,
+        volumesCount: m.volumes || null,
         description: m.synopsis || 'Sin sinopsis disponible.',
         cover: m.images?.webp?.large_image_url || m.images?.jpg?.large_image_url || getCoverPlaceholder(m.title),
-        score: m.score ? m.score.toFixed(1) : null
+        score: m.score ? m.score.toFixed(1) : null,
+        infoUrl: m.url || `https://myanimelist.net/manga/${m.mal_id}`
       }));
+    }
+
+    async function searchKitsu(query, page = 1) {
+      const offset = (page - 1) * 20;
+      const endpoint = query
+        ? `https://kitsu.io/api/edge/manga?filter[text]=${encodeURIComponent(query)}&page[limit]=20&page[offset]=${offset}`
+        : `https://kitsu.io/api/edge/manga?sort=-userCount&page[limit]=20&page[offset]=${offset}`;
+      const res = await fetch(endpoint, { headers: { 'Accept': 'application/vnd.api+json' } });
+      if (!res.ok) throw new Error('Kitsu HTTP ' + res.status);
+      const json = await res.json();
+      return (json.data || []).map(m => {
+        const attr = m.attributes || {};
+        const title = attr.titles?.en || attr.titles?.en_jp || attr.canonicalTitle || 'Sin título';
+        const sub = attr.subtype === 'manhwa' ? 'Manhwa' : attr.subtype === 'manhua' ? 'Manhua' : 'Manga';
+        return {
+          id: `kitsu_${m.id}`,
+          source: 'Kitsu',
+          title,
+          altTitle: attr.titles?.ja_jp || attr.canonicalTitle || '',
+          type: sub,
+          status: attr.status === 'finished' ? 'Finalizado' : 'En curso',
+          chaptersCount: attr.chapterCount || null,
+          volumesCount: attr.volumeCount || null,
+          description: attr.synopsis || 'Sin sinopsis disponible.',
+          cover: attr.posterImage?.large || attr.posterImage?.medium || getCoverPlaceholder(title),
+          score: attr.averageRating ? (parseFloat(attr.averageRating) / 10).toFixed(1) : null,
+          infoUrl: `https://kitsu.io/manga/${attr.slug || m.id}`
+        };
+      });
     }
 
     async function fetchCatalogMultiAPI(query = '', reset = true) {
@@ -910,6 +827,7 @@
       if (reset) {
         state.searchQuery = query;
         state.catalogPage = 1;
+        state.allCatalogResults = [];
         state.searchResults = [];
       }
 
@@ -921,7 +839,7 @@
       const loadMoreBtn = document.getElementById('btn-load-more-catalog');
 
       banner.classList.add('hidden');
-      sourceBadge.textContent = `Cargando página ${page}...`;
+      sourceBadge.textContent = `Buscando página ${page}...`;
       if (loadMoreBtn) loadMoreBtn.disabled = true;
 
       if (reset) {
@@ -937,34 +855,29 @@
       }
 
       const results = await Promise.allSettled([
-        searchComick(query, page),
-        searchMangaDex(query, page),
         searchAniList(query, page),
-        searchJikanMAL(query, page)
+        searchJikanMAL(query, page),
+        searchKitsu(query, page)
       ]);
 
       const activeSources = [];
       const incoming = [];
 
       if (results[0].status === 'fulfilled' && results[0].value.length) {
-        activeSources.push('Comick');
+        activeSources.push('AniList');
         incoming.push(...results[0].value);
       }
       if (results[1].status === 'fulfilled' && results[1].value.length) {
-        activeSources.push('MangaDex');
+        activeSources.push('MAL');
         incoming.push(...results[1].value);
       }
       if (results[2].status === 'fulfilled' && results[2].value.length) {
-        activeSources.push('AniList');
+        activeSources.push('Kitsu');
         incoming.push(...results[2].value);
-      }
-      if (results[3].status === 'fulfilled' && results[3].value.length) {
-        activeSources.push('MAL');
-        incoming.push(...results[3].value);
       }
 
       const existingKeys = new Set(
-        state.searchResults.map(it => it.title.toLowerCase().replace(/[^a-z0-9]/g, ''))
+        state.allCatalogResults.map(it => it.title.toLowerCase().replace(/[^a-z0-9]/g, ''))
       );
 
       let addedCount = 0;
@@ -972,7 +885,7 @@
         const key = item.title.toLowerCase().replace(/[^a-z0-9]/g, '');
         if (!existingKeys.has(key)) {
           existingKeys.add(key);
-          state.searchResults.push(item);
+          state.allCatalogResults.push(item);
           addedCount++;
         }
       }
@@ -980,10 +893,10 @@
       state.isLoadingCatalog = false;
       if (loadMoreBtn) loadMoreBtn.disabled = false;
 
-      if (state.searchResults.length === 0) {
+      if (state.allCatalogResults.length === 0) {
         sourceBadge.textContent = 'Sin resultados';
         banner.className = 'rounded-xl p-4 border border-amber-500/30 bg-amber-500/10 text-amber-200 text-xs flex items-center justify-between';
-        banner.innerHTML = `<span>No se encontraron resultados para "${query}". Prueba otro término o abre el Capítulo Demo.</span>`;
+        banner.innerHTML = `<span>No se encontraron resultados para "${query}". Prueba con el título en inglés o japonés.</span>`;
         banner.classList.remove('hidden');
         paginationBar.classList.add('hidden');
         grid.innerHTML = '';
@@ -991,15 +904,25 @@
       }
 
       sourceBadge.textContent = `Conectado: ${activeSources.join(' + ')}`;
-      renderOnlineResultsGrid(state.searchResults);
+      applyFormatFilter();
 
       paginationBar.classList.remove('hidden');
-      document.getElementById('catalog-page-info').textContent = `Mostrando ${state.searchResults.length} obras (Página ${page})`;
       if (addedCount === 0 && page > 1) {
         loadMoreBtn.classList.add('hidden');
       } else {
         loadMoreBtn.classList.remove('hidden');
       }
+    }
+
+    function applyFormatFilter() {
+      const selectedFormat = document.getElementById('online-format-select').value;
+      if (selectedFormat === 'ALL') {
+        state.searchResults = [...state.allCatalogResults];
+      } else {
+        state.searchResults = state.allCatalogResults.filter(item => item.type === selectedFormat);
+      }
+      renderOnlineResultsGrid(state.searchResults);
+      document.getElementById('catalog-page-info').textContent = `Mostrando ${state.searchResults.length} obras (Página ${state.catalogPage})`;
     }
 
     function loadMoreCatalogPage() {
@@ -1009,6 +932,10 @@
 
     function renderOnlineResultsGrid(list) {
       const grid = document.getElementById('online-results-grid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full py-10 text-center text-xs text-zinc-400">No hay títulos con ese filtro en esta página. Presiona "Cargar más resultados" o cambia el filtro.</div>`;
+        return;
+      }
       grid.innerHTML = list.map((item, idx) => `
         <article onclick="openOnlineSeries(${idx})" class="manga-card bg-panel border border-border rounded-2xl overflow-hidden cursor-pointer flex flex-col group">
           <div class="relative aspect-[3/4] bg-obsidian overflow-hidden">
@@ -1023,7 +950,7 @@
           </div>
           <div class="p-3 flex-1 flex flex-col justify-between gap-1.5">
             <h3 class="text-xs sm:text-sm font-bold text-white line-clamp-2 group-hover:text-accent transition-colors">${item.title}</h3>
-            <p class="text-[11px] text-zinc-400 truncate">${item.altTitle || item.status}</p>
+            <p class="text-[11px] text-zinc-400 truncate">${item.chaptersCount ? `${item.chaptersCount} caps • ` : ''}${item.status}</p>
           </div>
         </article>
       `).join('');
@@ -1040,398 +967,143 @@
       fetchCatalogMultiAPI(term, true);
     }
 
-    function triggerCurrentSearch() {
-      const q = document.getElementById('online-search-input').value.trim();
-      fetchCatalogMultiAPI(q, true);
-    }
-
-    async function fetchChaptersFromComick(item, langFilter) {
-      let hid = item.comickHid;
-      if (!hid) {
-        const candidates = [item.title, item.altTitle].filter(Boolean);
-        for (const cand of candidates) {
-          try {
-            const found = await fetchJsonSmart(`https://api.comick.fun/v1.0/search?q=${encodeURIComponent(cand)}&limit=3`);
-            if (Array.isArray(found) && found.length > 0 && found[0].hid) {
-              hid = found[0].hid;
-              item.comickHid = hid;
-              break;
-            }
-          } catch {}
-        }
-      }
-      if (!hid) return [];
-
-      const collected = [];
-      let page = 1;
-      const limit = 100;
-
-      while (page <= 10) {
-        const params = new URLSearchParams({
-          limit: String(limit),
-          page: String(page),
-          'chap-order': '1'
-        });
-        if (langFilter && langFilter !== 'all') {
-          params.set('lang', langFilter);
-        }
-        const url = `https://api.comick.fun/comic/${hid}/chapters?${params.toString()}`;
-        const data = await fetchJsonSmart(url);
-        const list = data?.chapters || [];
-        if (list.length === 0) break;
-
-        for (const ch of list) {
-          const chNum = ch.chap || '0';
-          const chTitle = ch.title ? ` — ${ch.title}` : '';
-          collected.push({
-            id: ch.hid,
-            provider: 'comick',
-            chapterKey: `${item.id}__comick_${ch.hid}`,
-            num: String(chNum),
-            numFloat: parseFloat(chNum) || 0,
-            title: `Capítulo ${chNum}${chTitle}`,
-            lang: (ch.lang || 'en').toUpperCase(),
-            group: (ch.group_name && ch.group_name[0]) || 'Comick Scan',
-            pagesCount: ch.images?.length || 0,
-            isDemo: false
-          });
-        }
-
-        if (list.length < limit) break;
-        page += 1;
-      }
-      return collected;
-    }
-
-    async function fetchChaptersFromMangaDex(item, langFilter) {
-      let mdId = item.mangadexId;
-      if (!mdId) {
-        const candidates = [item.title, item.altTitle].filter(Boolean);
-        for (const candidate of candidates) {
-          try {
-            const url = `https://api.mangadex.org/manga?title=${encodeURIComponent(candidate)}&limit=5&order[relevance]=desc`;
-            const mdSearch = await fetchJsonSmart(url);
-            if (mdSearch?.data?.length) {
-              mdId = mdSearch.data[0].id;
-              item.mangadexId = mdId;
-              break;
-            }
-          } catch {}
-        }
-      }
-      if (!mdId) return [];
-
-      const collected = [];
-      const pageSize = 100;
-      let offset = 0;
-      let totalAvailable = Infinity;
-
-      while (offset < totalAvailable && offset < 1000) {
-        const params = new URLSearchParams({
-          limit: String(pageSize),
-          offset: String(offset),
-          'order[chapter]': 'asc',
-          'includes[]': 'scanlation_group'
-        });
-        if (langFilter && langFilter !== 'all') {
-          params.append('translatedLanguage[]', langFilter);
-          if (langFilter === 'es') params.append('translatedLanguage[]', 'es-la');
-        }
-        const feedUrl = `https://api.mangadex.org/manga/${mdId}/feed?${params.toString()}`;
-        const feedJson = await fetchJsonSmart(feedUrl);
-        const batch = feedJson?.data || [];
-        totalAvailable = typeof feedJson?.total === 'number' ? feedJson.total : batch.length;
-
-        for (const ch of batch) {
-          const attr = ch.attributes || {};
-          const chNum = attr.chapter || '0';
-          const chTitle = attr.title ? ` — ${attr.title}` : '';
-          const group = (ch.relationships || []).find(r => r.type === 'scanlation_group')?.attributes?.name || 'MangaDex';
-          collected.push({
-            id: ch.id,
-            provider: 'mangadex',
-            chapterKey: `${item.id}__md_${ch.id}`,
-            num: chNum,
-            numFloat: parseFloat(chNum) || 0,
-            title: `Capítulo ${chNum}${chTitle}`,
-            lang: (attr.translatedLanguage || 'es').toUpperCase(),
-            group,
-            pagesCount: attr.pages || 0,
-            isDemo: false
-          });
-        }
-
-        if (batch.length < pageSize) break;
-        offset += pageSize;
-      }
-      return collected;
-    }
-
-    async function openOnlineSeries(idx) {
+    // Abre el Hub de Descarga Directa Limpia para la obra seleccionada
+    function openOnlineSeries(idx) {
       const item = state.searchResults[idx];
       if (!item) return;
       state.selectedSeries = item;
-      state.sortAscending = true;
-      document.getElementById('sort-order-label').textContent = 'Orden: Ascendente';
 
       document.getElementById('modal-series-cover').src = item.cover;
       document.getElementById('modal-series-badge').textContent = item.type;
       document.getElementById('modal-series-source').textContent = item.source;
       document.getElementById('modal-series-status').textContent = item.status;
+      document.getElementById('modal-series-chapters-info').textContent = item.chaptersCount ? `• ${item.chaptersCount} capítulos` : '';
       document.getElementById('modal-series-title').textContent = item.title;
+      document.getElementById('modal-series-alt').textContent = item.altTitle ? `Título original: ${item.altTitle}` : '';
       document.getElementById('modal-series-desc').textContent = item.description;
-      document.getElementById('modal-chapters-count').textContent = 'Buscando capítulos disponibles...';
-      document.getElementById('btn-download-batch').classList.add('hidden');
-      document.getElementById('modal-chapters-list').innerHTML = `
-        <div class="py-10 text-center text-xs text-zinc-400 flex flex-col items-center gap-2">
-          <div class="w-7 h-7 border-2 border-accent border-t-transparent rounded-full animate-spin"></div>
-          <span>Consultando Comick y MangaDex en paralelo...</span>
+
+      const encodedTitle = encodeURIComponent(item.title);
+      const slugTitle = item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+      const directSources = [
+        {
+          name: 'Nyaa (Descarga Directa .CBZ / Torrents Limpios)',
+          desc: 'Descarga packs completos por tomos o capítulos en formato .CBZ/.ZIP sin publicidad invasiva.',
+          url: `https://nyaa.si/?f=0&c=3_0&q=${encodedTitle}`,
+          tag: 'Recomendado .CBZ',
+          color: 'emerald'
+        },
+        {
+          name: 'Internet Archive (Descarga Directa .CBZ / PDF)',
+          desc: 'Repositorio abierto sin anuncios con descarga directa de colecciones y tomos.',
+          url: `https://archive.org/search?query=${encodedTitle}+manga`,
+          tag: 'Sin Anuncios',
+          color: 'indigo'
+        },
+        {
+          name: 'WEBTOON Oficial (Episodios Gratuitos)',
+          desc: 'Búsqueda directa en Webtoon oficial para manhwas originales.',
+          url: `https://www.webtoons.com/es/search?keyword=${encodedTitle}`,
+          tag: 'Webtoon ES',
+          color: 'emerald'
+        },
+        {
+          name: 'MANGA Plus by SHUEISHA (Oficial)',
+          desc: 'Lectura oficial gratuita y sin anuncios invasivos de series Shonen.',
+          url: `https://mangaplus.shueisha.co.jp/search_result?keyword=${encodedTitle}`,
+          tag: 'Oficial',
+          color: 'amber'
+        },
+        {
+          name: 'Bato.to (Espejo Multi-Idioma)',
+          desc: 'Búsqueda directa por título para descargar capítulos en español o inglés.',
+          url: `https://bato.to/v3x-search?word=${encodedTitle}`,
+          tag: 'ES / EN',
+          color: 'rose'
+        }
+      ];
+
+      const hub = document.getElementById('modal-download-hub');
+      hub.innerHTML = `
+        <div class="bg-obsidian border border-border rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <h4 class="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+              <i data-lucide="copy" class="w-4 h-4 text-accent"></i>
+              <span>Título listo para buscar o descargar</span>
+            </h4>
+            <p class="text-xs text-zinc-400">Copia el nombre exacto o abre cualquiera de las fuentes directas de abajo:</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="copySeriesTitle('${item.title.replace(/'/g, "\'")}')" class="px-3 py-2 rounded-xl bg-surface hover:bg-zinc-800 border border-border text-xs font-semibold text-zinc-200 flex items-center gap-1.5">
+              <i data-lucide="clipboard-copy" class="w-3.5 h-3.5 text-accent"></i>
+              <span>Copiar Título</span>
+            </button>
+            <button onclick="closeSeriesModal(); switchTab('local');" class="px-3 py-2 rounded-xl bg-accent hover:bg-accentHover text-white text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+              <span>Abrir .CBZ aquí</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Fuentes Directas de Búsqueda y Descarga</h4>
+          <div class="grid grid-cols-1 gap-2.5">
+            ${directSources.map(src => `
+              <a href="${src.url}" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-surface hover:bg-zinc-800/90 border border-border hover:border-accent/40 flex items-center justify-between gap-3 transition-all group">
+                <div class="min-w-0 space-y-0.5">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs sm:text-sm font-bold text-white group-hover:text-accent transition-colors truncate">${src.name}</span>
+                    <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-${src.color}-500/15 text-${src.color}-400 border border-${src.color}-500/30 shrink-0">${src.tag}</span>
+                  </div>
+                  <p class="text-[11px] text-zinc-400">${src.desc}</p>
+                </div>
+                <span class="px-3 py-1.5 rounded-lg bg-obsidian group-hover:bg-accent text-zinc-200 group-hover:text-white text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-colors">
+                  <span>Abrir</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </span>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="bg-emerald-500/10 border border-emerald-500/25 rounded-xl p-3.5 text-xs text-emerald-200 flex items-start gap-2.5">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+          <span><strong>Flujo 100% libre de anuncios:</strong> Descarga el archivo <code class="text-white">.CBZ</code> o <code class="text-white">.ZIP</code> y suéltalo en <strong>Lector .CBZ / Local</strong> para leerlo en pantalla completa sin publicidad ni ventanas emergentes.</span>
         </div>
       `;
+
       document.getElementById('series-modal').classList.remove('hidden');
-
-      const selectedLang = document.getElementById('online-lang-select').value;
-      let chapters = [];
-
-      try {
-        chapters = await fetchChaptersFromComick(item, selectedLang);
-        if (chapters.length === 0 && selectedLang !== 'all') {
-          chapters = await fetchChaptersFromComick(item, 'all');
-        }
-      } catch {}
-
-      if (chapters.length === 0) {
-        try {
-          chapters = await fetchChaptersFromMangaDex(item, selectedLang);
-          if (chapters.length === 0 && selectedLang !== 'all') {
-            chapters = await fetchChaptersFromMangaDex(item, 'all');
-          }
-        } catch {}
-      }
-
-      state.modalChapters = chapters;
-      await refreshOfflineCacheMap();
-
-      if (chapters.length === 0) {
-        document.getElementById('modal-chapters-count').textContent = '0 capítulos públicos encontrados';
-        document.getElementById('modal-chapters-list').innerHTML = `
-          <div class="py-8 px-4 text-center space-y-3 bg-surface border border-border rounded-xl">
-            <p class="text-sm font-semibold text-white">No hay capítulos públicos disponibles en los servidores conectados</p>
-            <p class="text-xs text-zinc-400 max-w-md mx-auto">Esta obra puede estar licenciada o no tener capítulos subidos en Comick ni MangaDex. Puedes probar otra serie o abrir el Capítulo Demo.</p>
-            <button type="button" onclick="closeSeriesModal(); launchDemoChapter();" class="px-4 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-indigo-200 text-xs font-semibold">Abrir Capítulo Demo</button>
-          </div>
-        `;
-        return;
-      }
-
-      renderModalChaptersList();
-    }
-
-    function renderModalChaptersList() {
-      const container = document.getElementById('modal-chapters-list');
-      const countEl = document.getElementById('modal-chapters-count');
-      const batchBtn = document.getElementById('btn-download-batch');
-      const readMap = getReadChaptersMap();
-      const seriesReadList = readMap[state.selectedSeries.id] || [];
-
-      const sorted = [...state.modalChapters].sort((a, b) =>
-        state.sortAscending ? a.numFloat - b.numFloat : b.numFloat - a.numFloat
-      );
-
-      countEl.textContent = `${sorted.length} capítulos disponibles`;
-      if (sorted.length > 0) batchBtn.classList.remove('hidden');
-
-      container.innerHTML = sorted.map((ch, idx) => {
-        const isRead = seriesReadList.includes(ch.id);
-        const isSavedOffline = Boolean(state.offlineChaptersMap[ch.chapterKey]);
-        return `
-          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-surface hover:bg-zinc-800/80 border border-border transition-colors">
-            <div onclick="openOnlineChapter(${idx})" class="flex-1 min-w-0 cursor-pointer">
-              <div class="flex items-center gap-2">
-                <span class="text-xs sm:text-sm font-bold ${isRead ? 'text-zinc-500' : 'text-white'} truncate">${ch.title}</span>
-                <span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-zinc-800 text-zinc-300 shrink-0">${ch.lang}</span>
-                ${isRead ? '<span class="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-indigo-500/20 text-indigo-300 shrink-0">Leído</span>' : ''}
-                ${isSavedOffline ? '<span class="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-emerald-500/20 text-emerald-400 shrink-0">Offline ✓</span>' : ''}
-              </div>
-              <p class="text-[11px] text-zinc-400 mt-0.5 truncate">${ch.group} ${ch.pagesCount ? `• ${ch.pagesCount} págs.` : ''}</p>
-            </div>
-
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button id="dl-btn-${ch.id}" onclick="downloadSingleChapterFromModal(${idx})" class="px-2.5 py-1.5 rounded-lg ${isSavedOffline ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' : 'bg-obsidian hover:bg-zinc-800 text-zinc-300 border-border'} border text-xs font-medium flex items-center gap-1.5 transition-colors" title="Guardar para leer sin conexión">
-                <i data-lucide="${isSavedOffline ? 'check-circle-2' : 'download'}" class="w-3.5 h-3.5"></i>
-                <span class="hidden sm:inline">${isSavedOffline ? 'Guardado' : 'Descargar'}</span>
-              </button>
-              <button onclick="openOnlineChapter(${idx})" class="px-3 py-1.5 rounded-lg bg-accent hover:bg-accentHover text-white text-xs font-semibold">Leer</button>
-            </div>
-          </div>
-        `;
-      }).join('');
       lucide.createIcons();
     }
 
-    function toggleChapterSort() {
-      state.sortAscending = !state.sortAscending;
-      document.getElementById('sort-order-label').textContent = state.sortAscending ? 'Orden: Ascendente' : 'Orden: Descendente';
-      renderModalChaptersList();
+    function copySeriesTitle(title) {
+      navigator.clipboard.writeText(title).then(() => {
+        showToast(`Copiado: "${title}"`, 'success');
+      }).catch(() => {
+        showToast('No se pudo copiar automáticamente', 'warning');
+      });
     }
 
     function closeSeriesModal() {
       document.getElementById('series-modal').classList.add('hidden');
     }
 
-    function generateDemoPages(seriesTitle, chapterTitle) {
-      const colors = ['#f43f5e', '#8b5cf6', '#06b6d4', '#10b981', '#f59e0b'];
-      return colors.map((accentColor, i) => {
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1250" viewBox="0 0 800 1250">
-          <rect width="800" height="1250" fill="#0c0c10"/>
-          <rect x="30" y="30" width="740" height="1190" rx="16" fill="#14141c" stroke="${accentColor}" stroke-width="4"/>
-          <rect x="60" y="70" width="680" height="320" rx="12" fill="#1e1e2a" stroke="#2e2e3e" stroke-width="2"/>
-          <text x="400" y="185" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="30" text-anchor="middle">${seriesTitle.substring(0, 28)}</text>
-          <text x="400" y="235" fill="${accentColor}" font-family="sans-serif" font-weight="bold" font-size="22" text-anchor="middle">${chapterTitle.substring(0, 36)}</text>
-          <text x="400" y="285" fill="#a1a1aa" font-family="sans-serif" font-size="18" text-anchor="middle">Página ${i + 1} de 5 — Formato Webtoon y Manga</text>
-          <polygon points="120,440 680,440 640,760 120,720" fill="#181822" stroke="${accentColor}" stroke-width="3"/>
-          <text x="400" y="610" fill="#e4e4e7" font-family="sans-serif" font-size="24" text-anchor="middle">El lector ajusta el ancho y guarda tu progreso</text>
-          <rect x="60" y="810" width="680" height="350" rx="12" fill="#1a1a24" stroke="#3f3f46" stroke-width="2"/>
-          <text x="400" y="990" fill="#71717a" font-family="sans-serif" font-size="20" text-anchor="middle">Usa Descargar o .CBZ para guardar este capítulo sin internet</text>
-        </svg>`;
-        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-      });
-    }
-
-    async function resolveChapterImageUrls(chapterObj, seriesTitle) {
-      if (chapterObj.isDemo) {
-        return generateDemoPages(seriesTitle, chapterObj.title);
-      }
-
-      if (chapterObj.provider === 'comick') {
-        const url = `https://api.comick.fun/chapter/${chapterObj.id}?tachiyomi=true`;
-        const data = await fetchJsonSmart(url);
-        const images = data?.chapter?.images || data?.chapter?.md_images || [];
-        if (!images.length) throw new Error('Capítulo sin imágenes en Comick');
-        return images.map(img => {
-          if (img.url) return img.url;
-          if (img.b2key) return `https://meo.comick.pictures/${img.b2key}`;
-          return '';
-        }).filter(Boolean);
-      }
-
-      const atHomeUrl = `https://api.mangadex.org/at-home/server/${chapterObj.id}`;
-      const data = await fetchJsonSmart(atHomeUrl);
-      const baseUrl = data.baseUrl;
-      const hash = data.chapter?.hash;
-      const files = data.chapter?.dataSaver?.length ? data.chapter.dataSaver : data.chapter?.data;
-      const qualityFolder = data.chapter?.dataSaver?.length ? 'data-saver' : 'data';
-      if (!baseUrl || !hash || !files?.length) {
-        throw new Error('Capítulo sin páginas disponibles en servidor');
-      }
-      return files.map(f => `${baseUrl}/${qualityFolder}/${hash}/${f}`);
-    }
-
-    async function imageUrlToDataUrl(url) {
-      if (url.startsWith('data:')) return url;
-      try {
-        const res = await fetch(url);
-        const blob = await res.blob();
-        return await new Promise((resolve) => {
-          const reader = new FileReader();
-          reader.onloadend = () => resolve(reader.result);
-          reader.readAsDataURL(blob);
-        });
-      } catch {
-        const proxyUrl = `${APPS_SCRIPT_PROXY}?url=${encodeURIComponent(url)}`;
-        const res = await fetch(proxyUrl);
-        const blob = await res.blob();
-        return await new Promise((resolve) => {
-          const reader = new FileReader();
-          reader.onloadend = () => resolve(reader.result);
-          reader.readAsDataURL(blob);
-        });
-      }
-    }
-
-    async function downloadAndStoreChapter(series, chapterObj, btnEl = null) {
-      if (btnEl) {
-        btnEl.disabled = true;
-        btnEl.innerHTML = `<span class="animate-pulse">Descargando...</span>`;
-      }
-      showToast(`Descargando ${chapterObj.title}...`, 'info');
-
-      try {
-        const urls = await resolveChapterImageUrls(chapterObj, series.title);
-        const dataUrls = [];
-        for (let i = 0; i < urls.length; i++) {
-          if (btnEl) btnEl.innerHTML = `<span>${i + 1}/${urls.length}</span>`;
-          const dUrl = await imageUrlToDataUrl(urls[i]);
-          dataUrls.push(dUrl);
-        }
-
-        const record = {
-          chapterKey: chapterObj.chapterKey,
-          seriesId: series.id,
-          seriesTitle: series.title,
-          seriesCover: series.cover,
-          chapterId: chapterObj.id,
-          chapterNum: chapterObj.num,
-          chapterTitle: chapterObj.title,
-          pages: dataUrls,
-          savedAt: Date.now()
-        };
-
-        await saveChapterToIndexedDB(record);
-        await refreshOfflineCacheMap();
-        showToast(`Guardado offline: ${chapterObj.title}`, 'success');
-        if (!document.getElementById('series-modal').classList.contains('hidden')) {
-          renderModalChaptersList();
-        }
-        return true;
-      } catch (err) {
-        showToast(`Error al descargar: ${err.message}`, 'error');
-        if (btnEl) {
-          btnEl.disabled = false;
-          btnEl.innerHTML = `<span>Reintentar</span>`;
-        }
-        return false;
-      }
-    }
-
-    async function downloadSingleChapterFromModal(sortedIdx) {
-      const sorted = [...state.modalChapters].sort((a, b) =>
-        state.sortAscending ? a.numFloat - b.numFloat : b.numFloat - a.numFloat
-      );
-      const ch = sorted[sortedIdx];
-      if (!ch) return;
-      const btn = document.getElementById(`dl-btn-${ch.id}`);
-      await downloadAndStoreChapter(state.selectedSeries, ch, btn);
-    }
-
-    async function downloadFirstChaptersBatch() {
-      const sorted = [...state.modalChapters].sort((a, b) => a.numFloat - b.numFloat);
-      const batch = sorted.slice(0, 3);
-      for (const ch of batch) {
-        if (!state.offlineChaptersMap[ch.chapterKey]) {
-          await downloadAndStoreChapter(state.selectedSeries, ch);
-        }
-      }
-    }
-
+    // Exportar capítulo a .CBZ
     async function exportPagesAsCbz(pages, fileNameBase) {
       showToast('Generando archivo .CBZ...', 'info');
       const zip = new JSZip();
       for (let i = 0; i < pages.length; i++) {
         const pageSrc = pages[i];
         const pad = String(i + 1).padStart(3, '0');
-        if (pageSrc.startsWith('data:image/svg')) {
-          const svgText = decodeURIComponent(pageSrc.split(',')[1]);
-          zip.file(`pagina_${pad}.svg`, svgText);
-        } else if (pageSrc.startsWith('data:')) {
+        if (pageSrc.startsWith('data:')) {
           const base64 = pageSrc.split(',')[1];
           const mime = pageSrc.substring(5, pageSrc.indexOf(';'));
           const ext = mime.includes('png') ? 'png' : mime.includes('webp') ? 'webp' : 'jpg';
           zip.file(`pagina_${pad}.${ext}`, base64, { base64: true });
         } else {
-          const dUrl = await imageUrlToDataUrl(pageSrc);
-          const base64 = dUrl.split(',')[1];
-          zip.file(`pagina_${pad}.jpg`, base64, { base64: true });
+          const res = await fetch(pageSrc);
+          const blob = await res.blob();
+          zip.file(`pagina_${pad}.jpg`, blob);
         }
       }
       const blob = await zip.generateAsync({ type: 'blob' });
@@ -1491,7 +1163,7 @@
       });
 
       listEl.innerHTML = Object.values(grouped).map(group => {
-        group.chapters.sort((a, b) => (parseFloat(a.chapterNum) || 0) - (parseFloat(b.chapterNum) || 0));
+        group.chapters.sort((a, b) => a.chapterTitle.localeCompare(b.chapterTitle, undefined, { numeric: true }));
         return `
           <div class="bg-panel border border-border rounded-2xl p-4 sm:p-5 space-y-4">
             <div class="flex items-center gap-4">
@@ -1543,6 +1215,7 @@
       refreshOfflineLibraryUI();
     }
 
+    // Lectura Local (.CBZ, .ZIP y Carpetas)
     const dropzone = document.getElementById('local-dropzone');
     ['dragenter', 'dragover'].forEach(evt => {
       dropzone.addEventListener(evt, (e) => {
@@ -1566,7 +1239,7 @@
     async function handleLocalFilesSelected(fileList) {
       const files = Array.from(fileList);
       if (!files.length) return;
-      showToast('Procesando archivos locales...', 'info');
+      showToast('Procesando archivos...', 'info');
 
       const chaptersMap = {};
       let detectedSeriesName = 'Lectura Local';
@@ -1627,6 +1300,10 @@
         return;
       }
 
+      if (detectedSeriesName === 'Lectura Local' && chapters.length === 1) {
+        detectedSeriesName = chapters[0].title;
+      }
+
       state.localSeriesName = detectedSeriesName;
       state.localChapters = chapters;
       renderLocalLibrary();
@@ -1637,18 +1314,66 @@
       const container = document.getElementById('local-library-container');
       const list = document.getElementById('local-chapters-list');
       document.getElementById('local-series-title').textContent = state.localSeriesName;
-      document.getElementById('local-series-subtitle').textContent = `${state.localChapters.length} capítulo(s) cargados localmente`;
+      document.getElementById('local-series-subtitle').textContent = `${state.localChapters.length} capítulo(s) cargados`;
       container.classList.remove('hidden');
 
       list.innerHTML = state.localChapters.map((ch, idx) => `
-        <div onclick="openLocalChapter(${idx})" class="p-4 rounded-xl bg-panel hover:bg-zinc-800 border border-border cursor-pointer flex items-center justify-between gap-3 transition-colors">
-          <div class="min-w-0">
+        <div class="p-4 rounded-xl bg-panel hover:bg-zinc-800 border border-border flex items-center justify-between gap-3 transition-colors">
+          <div onclick="openLocalChapter(${idx})" class="min-w-0 flex-1 cursor-pointer">
             <h4 class="text-sm font-bold text-white truncate">${ch.title}</h4>
             <p class="text-xs text-zinc-400 mt-0.5">${ch.pages.length} páginas</p>
           </div>
-          <span class="px-3 py-1.5 rounded-lg bg-accent text-white text-xs font-semibold shrink-0">Leer</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="saveLocalChapterOffline(${idx})" class="p-2 rounded-lg bg-obsidian hover:bg-zinc-700 border border-border text-emerald-400" title="Guardar en Mis Descargas">
+              <i data-lucide="download" class="w-4 h-4"></i>
+            </button>
+            <button onclick="openLocalChapter(${idx})" class="px-3 py-1.5 rounded-lg bg-accent hover:bg-accentHover text-white text-xs font-semibold">Leer</button>
+          </div>
         </div>
       `).join('');
+      lucide.createIcons();
+    }
+
+    async function blobUrlToDataUrl(url) {
+      if (url.startsWith('data:')) return url;
+      const res = await fetch(url);
+      const blob = await res.blob();
+      return await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result);
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function saveLocalChapterOffline(idx) {
+      const ch = state.localChapters[idx];
+      if (!ch) return;
+      showToast(`Guardando "${ch.title}" offline...`, 'info');
+      const dataUrls = [];
+      for (const p of ch.pages) {
+        dataUrls.push(await blobUrlToDataUrl(p));
+      }
+      const seriesId = `local_${state.localSeriesName}`;
+      const record = {
+        chapterKey: `${seriesId}__${ch.id}`,
+        seriesId,
+        seriesTitle: state.localSeriesName,
+        seriesCover: dataUrls[0] || getCoverPlaceholder(state.localSeriesName),
+        chapterId: ch.id,
+        chapterNum: ch.num,
+        chapterTitle: ch.title,
+        pages: dataUrls,
+        savedAt: Date.now()
+      };
+      await saveChapterToIndexedDB(record);
+      await refreshOfflineCacheMap();
+      showToast(`Guardado offline: ${ch.title}`, 'success');
+    }
+
+    async function saveAllLocalChaptersOffline() {
+      for (let i = 0; i < state.localChapters.length; i++) {
+        await saveLocalChapterOffline(i);
+      }
     }
 
     function clearLocalLibrary() {
@@ -1656,51 +1381,7 @@
       document.getElementById('local-library-container').classList.add('hidden');
     }
 
-    async function openOnlineChapter(sortedIdx, startPage = 1) {
-      const sorted = [...state.modalChapters].sort((a, b) =>
-        state.sortAscending ? a.numFloat - b.numFloat : b.numFloat - a.numFloat
-      );
-      const ch = sorted[sortedIdx];
-      if (!ch) return;
-
-      closeSeriesModal();
-      const series = state.selectedSeries;
-      state.reader.sourceType = 'online';
-      state.reader.seriesId = series.id;
-      state.reader.seriesTitle = series.title;
-      state.reader.seriesCover = series.cover;
-      state.reader.chapterId = ch.id;
-      state.reader.chapterTitle = ch.title;
-      state.reader.chapterNum = ch.num;
-      state.reader.chaptersList = sorted;
-      state.reader.currentChapterIndex = sortedIdx;
-
-      openReaderOverlay();
-      setReaderLoading(true, 'Cargando páginas...');
-
-      try {
-        const offlineRecord = await getOfflineChapter(ch.chapterKey);
-        if (offlineRecord && offlineRecord.pages?.length) {
-          state.reader.pages = offlineRecord.pages;
-          state.reader.isOfflineSaved = true;
-          document.getElementById('reader-offline-pill').classList.remove('hidden');
-        } else {
-          const urls = await resolveChapterImageUrls(ch, series.title);
-          state.reader.pages = urls;
-          state.reader.isOfflineSaved = false;
-          document.getElementById('reader-offline-pill').classList.add('hidden');
-        }
-        renderReaderPages(startPage);
-      } catch {
-        showToast('Usando vista previa ilustrada por límite de red', 'warning');
-        state.reader.pages = generateDemoPages(series.title, ch.title);
-        state.reader.isOfflineSaved = false;
-        renderReaderPages(startPage);
-      } finally {
-        setReaderLoading(false);
-      }
-    }
-
+    // Visor de lectura
     async function openOfflineChapter(chapterKey, startPage = 1) {
       const record = await getOfflineChapter(chapterKey);
       if (!record) {
@@ -1709,7 +1390,7 @@
       }
       const allSeriesChapters = Object.values(state.offlineChaptersMap)
         .filter(c => c.seriesId === record.seriesId)
-        .sort((a, b) => (parseFloat(a.chapterNum) || 0) - (parseFloat(b.chapterNum) || 0));
+        .sort((a, b) => a.chapterTitle.localeCompare(b.chapterTitle, undefined, { numeric: true }));
 
       const idx = allSeriesChapters.findIndex(c => c.chapterKey === chapterKey);
 
@@ -1736,43 +1417,18 @@
       state.reader.sourceType = 'local';
       state.reader.seriesId = `local_${state.localSeriesName}`;
       state.reader.seriesTitle = state.localSeriesName;
-      state.reader.seriesCover = getCoverPlaceholder(state.localSeriesName);
+      state.reader.seriesCover = ch.pages[0] || getCoverPlaceholder(state.localSeriesName);
       state.reader.chapterId = ch.id;
       state.reader.chapterTitle = ch.title;
       state.reader.chapterNum = ch.num;
       state.reader.chaptersList = state.localChapters;
       state.reader.currentChapterIndex = idx;
       state.reader.pages = ch.pages;
-      state.reader.isOfflineSaved = true;
+      state.reader.isOfflineSaved = false;
 
       openReaderOverlay();
       document.getElementById('reader-offline-pill').classList.add('hidden');
       renderReaderPages(startPage);
-    }
-
-    function launchDemoChapter() {
-      const demoSeries = {
-        id: 'demo_kuro_original',
-        title: 'Crónicas del Abismo (Demo)',
-        cover: getCoverPlaceholder('Crónicas del Abismo'),
-        type: 'Manhwa',
-        source: 'Demo',
-        status: 'Activo',
-        description: 'Capítulo de demostración interactivo.'
-      };
-      state.selectedSeries = demoSeries;
-      state.modalChapters = [1, 2].map(n => ({
-        id: `demo_ch_${n}`,
-        chapterKey: `${demoSeries.id}__demo_ch_${n}`,
-        num: String(n),
-        numFloat: n,
-        title: `Capítulo ${n} — El Despertar`,
-        lang: 'ES',
-        group: 'KuroReader Studio',
-        pagesCount: 5,
-        isDemo: true
-      }));
-      openOnlineChapter(0, 1);
     }
 
     function openReaderOverlay() {
@@ -1789,19 +1445,6 @@
       document.getElementById('reader-overlay').classList.add('hidden');
       document.body.style.overflow = '';
       renderContinueReading();
-    }
-
-    function setReaderLoading(isLoading, text = '') {
-      const loader = document.getElementById('reader-loading');
-      const wrapper = document.getElementById('reader-pages-wrapper');
-      if (isLoading) {
-        document.getElementById('reader-loading-text').textContent = text;
-        loader.classList.remove('hidden');
-        wrapper.classList.add('hidden');
-      } else {
-        loader.classList.add('hidden');
-        wrapper.classList.remove('hidden');
-      }
     }
 
     function renderReaderPages(startPage = 1) {
@@ -1875,7 +1518,6 @@
       const total = state.reader.pages.length || 1;
       const cur = state.reader.currentPage;
       const pct = Math.round((cur / total) * 100);
-      if (pct >= 85) markChapterAsRead(state.reader.seriesId, state.reader.chapterId);
 
       saveHistoryEntry({
         seriesId: state.reader.seriesId,
@@ -1947,8 +1589,7 @@
     function navigateChapter(offset) {
       const nextIdx = state.reader.currentChapterIndex + offset;
       if (nextIdx < 0 || nextIdx >= state.reader.chaptersList.length) return;
-      if (state.reader.sourceType === 'online') openOnlineChapter(nextIdx, 1);
-      else if (state.reader.sourceType === 'offline') openOfflineChapter(state.reader.chaptersList[nextIdx].chapterKey, 1);
+      if (state.reader.sourceType === 'offline') openOfflineChapter(state.reader.chaptersList[nextIdx].chapterKey, 1);
       else openLocalChapter(nextIdx, 1);
     }
 
@@ -1957,27 +1598,9 @@
         showToast('Este capítulo ya está guardado sin conexión', 'success');
         return;
       }
-      const btn = document.getElementById('reader-btn-download');
-      const seriesObj = {
-        id: state.reader.seriesId,
-        title: state.reader.seriesTitle,
-        cover: state.reader.seriesCover
-      };
-      const curCh = state.reader.chaptersList[state.reader.currentChapterIndex] || {
-        id: state.reader.chapterId,
-        provider: 'mangadex',
-        chapterKey: `${state.reader.seriesId}__${state.reader.chapterId}`,
-        num: state.reader.chapterNum,
-        title: state.reader.chapterTitle,
-        isDemo: state.reader.chapterId.startsWith('demo_')
-      };
-      const ok = await downloadAndStoreChapter(seriesObj, curCh, btn);
-      if (ok) {
-        state.reader.isOfflineSaved = true;
-        document.getElementById('reader-offline-pill').classList.remove('hidden');
-        btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i><span>Guardado</span>`;
-        lucide.createIcons();
-      }
+      await saveLocalChapterOffline(state.reader.currentChapterIndex);
+      state.reader.isOfflineSaved = true;
+      document.getElementById('reader-offline-pill').classList.remove('hidden');
     }
 
     async function exportCurrentReaderChapterCbz() {
@@ -2035,14 +1658,8 @@
         return;
       }
 
-      if (entry.sourceType === 'local') {
-        switchTab('local');
-        showToast('Vuelve a seleccionar tu carpeta local para retomar en la página ' + entry.page, 'info');
-      } else {
-        switchTab('servers');
-        quickSearch(entry.seriesTitle);
-        showToast(`Buscando "${entry.seriesTitle}" para continuar en ${entry.chapterTitle}...`, 'info');
-      }
+      switchTab('local');
+      showToast('Selecciona tu archivo .CBZ o carpeta para continuar en la página ' + entry.page, 'info');
     }
 
     function openHistoryModal() {
