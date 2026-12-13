@@ -1,0 +1,25 @@
+{
+  "name": "KuroReader — Manga & Manhwa PWA",
+  "short_name": "KuroReader",
+  "description": "Lector PWA de Manga y Manhwa con soporte offline, descarga CBZ y catálogo multi-API.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2309090b'/%3E%3Crect x='36' y='36' width='440' height='440' rx='88' fill='%23f43f5e'/%3E%3Cpath d='M148 156c0-15 12-28 28-28h64c22 0 40 18 40 40v204c0-15-12-28-28-28h-76c-15 0-28-12-28-28V156zm216 0c0-15-12-28-28-28h-64c-22 0-40 18-40 40v204c0-15 12-28 28-28h76c15 0 28-12 28-28V156z' fill='%23ffffff'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2309090b'/%3E%3Crect x='36' y='36' width='440' height='440' rx='88' fill='%23f43f5e'/%3E%3Cpath d='M148 156c0-15 12-28 28-28h64c22 0 40 18 40 40v204c0-15-12-28-28-28h-76c-15 0-28-12-28-28V156zm216 0c0-15-12-28-28-28h-64c-22 0-40 18-40 40v204c0-15 12-28 28-28h76c15 0 28-12 28-28V156z' fill='%23ffffff'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
