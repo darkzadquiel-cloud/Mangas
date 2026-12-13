@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>KuroReader — Lector de Manga & Manhwa PWA</title>
+  <title>KuroReader — Lector de Manga y Manhwa PWA</title>
   <meta name="description" content="Lector PWA de Manga y Manhwa con soporte offline, descarga CBZ, lectura local y catálogo online multi-API." />
   <meta name="theme-color" content="#09090b" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -101,7 +101,7 @@
             <h1 class="font-extrabold text-lg tracking-tight text-white leading-none">Kuro<span class="text-accent">Reader</span></h1>
             <span id="offline-indicator" class="hidden text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">Offline</span>
           </div>
-          <p class="text-[11px] text-zinc-400 mt-0.5">Manga & Manhwa Hub</p>
+          <p class="text-[11px] text-zinc-400 mt-0.5">Manga y Manhwa Hub</p>
         </div>
       </div>
 
@@ -118,11 +118,11 @@
         <button id="tab-btn-downloads" onclick="switchTab('downloads')" class="tab-btn flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white transition-all whitespace-nowrap">
           <i data-lucide="download-cloud" class="w-4 h-4"></i>
           <span>Descargas / Offline</span>
-          <span id="offline-badge" class="hidden ml-1 px-1.5 py-0.2 text-[10px] font-bold bg-emerald-500/20 text-emerald-400 rounded-full border border-emerald-500/30">0</span>
+          <span id="offline-badge" class="hidden ml-1 px-1.5 py-0.5 text-[10px] font-bold bg-emerald-500/20 text-emerald-400 rounded-full border border-emerald-500/30">0</span>
         </button>
       </nav>
 
-      <!-- Botón Instalar PWA + Historial -->
+      <!-- Botón Instalar PWA e Historial -->
       <div class="flex items-center gap-2 shrink-0">
         <button id="btn-install-pwa" onclick="triggerPwaInstall()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-accent/15 hover:bg-accent/25 border border-accent/40 text-xs font-semibold text-rose-300 transition-colors" title="Instalar como aplicación en tu dispositivo">
           <i data-lucide="smartphone" class="w-3.5 h-3.5 text-accent"></i>
@@ -138,7 +138,7 @@
     </div>
   </header>
 
-  <!-- ==================== MODAL INSTRUCCIONES INSTALACIÓN PWA (iOS / Manual) ==================== -->
+  <!-- ==================== MODAL INSTRUCCIONES INSTALACIÓN PWA ==================== -->
   <div id="install-guide-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-panel border border-border rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
@@ -153,7 +153,7 @@
         </button>
       </div>
       <p class="text-xs text-zinc-300 leading-relaxed">
-        Instala <strong>KuroReader</strong> en tu dispositivo para abrirlo como aplicación nativa a pantalla completa y leer tus capítulos descargados sin conexión a internet:
+        Instala <strong>KuroReader</strong> en tu dispositivo para abrirlo como aplicación y leer tus capítulos descargados sin conexión a internet:
       </p>
       <div class="bg-surface border border-border rounded-xl p-3.5 space-y-2.5 text-xs text-zinc-300">
         <div class="flex items-start gap-2.5">
@@ -162,7 +162,7 @@
         </div>
         <div class="flex items-start gap-2.5">
           <span class="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-200 font-bold text-[10px]">iPhone / iPad</span>
-          <span>Toca el botón <strong>Compartir</strong> en Safari y selecciona <strong>"Agregar a inicio"</strong>.</span>
+          <span>Toca el botón <strong>Compartir</strong> en Safari y selecciona <strong>Agregar a inicio</strong>.</span>
         </div>
       </div>
       <div class="flex justify-end">
@@ -195,7 +195,7 @@
               <span class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 rounded-full">Multi-API Activa</span>
               <span class="text-xs text-zinc-400">AniList + MyAnimeList (Jikan) + MangaDex</span>
             </div>
-            <h2 class="text-xl sm:text-2xl font-bold text-white">Catálogo Online & Descarga Directa</h2>
+            <h2 class="text-xl sm:text-2xl font-bold text-white">Catálogo Online y Descarga Directa</h2>
             <p class="text-xs sm:text-sm text-zinc-400">Busca cualquier manga o manhwa en múltiples servidores, lee en línea o descárgalo para leer sin conexión.</p>
           </div>
 
@@ -279,7 +279,7 @@
               </button>
               <button type="button" onclick="document.getElementById('local-files-input').click()" class="px-4 py-2.5 rounded-xl bg-surface hover:bg-zinc-800 border border-border text-zinc-200 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors">
                 <i data-lucide="file-archive" class="w-4 h-4 text-amber-400"></i>
-                <span>Archivos .CBZ / Imágenes</span>
+                <span>Archivos .CBZ o Imágenes</span>
               </button>
             </div>
           </div>
@@ -376,7 +376,7 @@
       <div class="p-4 sm:p-5 border-b border-border flex items-center justify-between bg-surface">
         <div class="flex items-center gap-2.5">
           <i data-lucide="history" class="w-5 h-5 text-accent"></i>
-          <h3 class="text-lg font-bold text-white">Historial & Progreso Guardado</h3>
+          <h3 class="text-lg font-bold text-white">Historial y Progreso Guardado</h3>
         </div>
         <button onclick="closeHistoryModal()" class="p-2 rounded-xl bg-obsidian hover:bg-zinc-800 text-zinc-400 hover:text-white">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -396,7 +396,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h4 id="reader-series-title" class="text-xs sm:text-sm font-bold text-white truncate">Obra</h4>
-            <span id="reader-offline-pill" class="hidden px-1.5 py-0.2 text-[9px] font-bold uppercase bg-emerald-500/20 text-emerald-400 rounded border border-emerald-500/30 shrink-0">Offline</span>
+            <span id="reader-offline-pill" class="hidden px-1.5 py-0.5 text-[9px] font-bold uppercase bg-emerald-500/20 text-emerald-400 rounded border border-emerald-500/30 shrink-0">Offline</span>
           </div>
           <p id="reader-chapter-title" class="text-[11px] text-accent font-medium truncate">Capítulo 1</p>
         </div>
@@ -441,7 +441,7 @@
       </button>
 
       <div class="flex items-center gap-3 flex-1 max-w-md">
-        <span id="reader-page-counter" class="text-xs font-mono text-zinc-300 whitespace-nowrap">Pág. 1 / 1</span>
+        <span id="reader-page-counter" class="text-xs font-mono text-zinc-300 whitespace-nowrap">Pág. 1 de 1</span>
         <input id="reader-page-slider" type="range" min="1" max="1" value="1" oninput="jumpToPage(this.value)" class="w-full accent-rose-500 cursor-pointer h-1.5 bg-zinc-800 rounded-lg" />
         <span id="reader-percent-label" class="text-xs font-mono text-accent whitespace-nowrap">0%</span>
       </div>
@@ -479,13 +479,11 @@
       const appleIconLink = document.getElementById('apple-touch-icon-link');
       if (appleIconLink) appleIconLink.href = iconUrl;
 
-      // Si estamos en HTTPS real (como GitHub Pages), usamos manifest.json y sw.js externos;
-      // si estamos en vista previa/sandbox, inyectamos fallback Blob.
       const isHttpHost = window.location.protocol.startsWith('http') && !window.location.hostname.includes('usercontent.com');
 
       if (!isHttpHost) {
         const manifestObj = {
-          name: 'KuroReader — Manga & Manhwa PWA',
+          name: 'KuroReader — Manga y Manhwa PWA',
           short_name: 'KuroReader',
           description: 'Lector PWA de Manga y Manhwa con soporte offline, descarga CBZ y catálogo multi-API.',
           start_url: window.location.href,
@@ -504,30 +502,7 @@
       }
 
       if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {
-          const swCode = `
-            const CACHE_NAME = 'kuroreader-v1';
-            self.addEventListener('install', (e) => {
-              e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']).catch(() => {})));
-              self.skipWaiting();
-            });
-            self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
-            self.addEventListener('fetch', (e) => {
-              if (e.request.method !== 'GET') return;
-              e.respondWith(
-                fetch(e.request).then((res) => {
-                  if (res && res.status === 200 && res.type === 'basic') {
-                    const clone = res.clone();
-                    caches.open(CACHE_NAME).then((c) => c.put(e.request, clone));
-                  }
-                  return res;
-                }).catch(() => caches.match(e.request))
-              );
-            });
-          `;
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-        });
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
 
       window.addEventListener('beforeinstallprompt', (e) => {
@@ -544,7 +519,7 @@
         deferredInstallPrompt = null;
         const btn = document.getElementById('btn-install-pwa');
         if (btn) btn.classList.add('hidden');
-        showToast('¡KuroReader instalado correctamente en tu dispositivo!', 'success');
+        showToast('KuroReader se instaló correctamente en tu dispositivo.', 'success');
       });
 
       if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
@@ -735,7 +710,7 @@
     }
 
     // =========================================================================
-    // 3. UTILIDADES DE RED MULTI-API & PROXY CORS
+    // 3. UTILIDADES DE RED MULTI-API Y PROXY CORS
     // =========================================================================
     async function fetchWithCorsFallback(url, options = {}) {
       try {
@@ -945,7 +920,7 @@
       ]);
 
       const activeSources = [];
-      let merged = [];
+      const merged = [];
 
       if (results[0].status === 'fulfilled' && results[0].value.length) {
         activeSources.push('MangaDex');
@@ -1024,7 +999,7 @@
     }
 
     // =========================================================================
-    // 6. RESOLUCIÓN DE CAPÍTULOS Y DESCARGA OFFLINE
+    // 6. RESOLUCIÓN DE CAPÍTULOS (PAGINACIÓN COMPLETA) Y DESCARGA OFFLINE
     // =========================================================================
     async function openOnlineSeries(idx) {
       const item = state.searchResults[idx];
@@ -1051,65 +1026,95 @@
 
       let mdId = item.mangadexId;
       if (!mdId) {
-        try {
-          const searchTitle = item.altTitle || item.title;
-          const url = `https://api.mangadex.org/manga?title=${encodeURIComponent(searchTitle)}&limit=3&order[relevance]=desc`;
-          const mdSearch = await fetchWithCorsFallback(url);
-          if (mdSearch?.data?.length) mdId = mdSearch.data[0].id;
-        } catch {}
+        const candidates = [item.title, item.altTitle].filter(Boolean);
+        for (const candidate of candidates) {
+          try {
+            const url = `https://api.mangadex.org/manga?title=${encodeURIComponent(candidate)}&limit=5&order[relevance]=desc`;
+            const mdSearch = await fetchWithCorsFallback(url);
+            if (mdSearch?.data?.length) {
+              mdId = mdSearch.data[0].id;
+              break;
+            }
+          } catch {}
+        }
       }
 
       let chapters = [];
       if (mdId) {
-        try {
-          const lang = document.getElementById('online-lang-select').value;
-          const params = new URLSearchParams({
-            limit: '96',
-            'order[chapter]': 'asc',
-            'includes[]': 'scanlation_group'
-          });
-          if (lang !== 'all') {
-            params.append('translatedLanguage[]', lang);
-            if (lang === 'es') params.append('translatedLanguage[]', 'es-la');
-          }
-          const feedUrl = `https://api.mangadex.org/manga/${mdId}/feed?${params.toString()}`;
-          const feedJson = await fetchWithCorsFallback(feedUrl);
-          chapters = (feedJson.data || []).map(ch => {
-            const attr = ch.attributes || {};
-            const chNum = attr.chapter || '0';
-            const chTitle = attr.title ? ` — ${attr.title}` : '';
-            const group = (ch.relationships || []).find(r => r.type === 'scanlation_group')?.attributes?.name || 'Scanlation';
-            return {
-              id: ch.id,
-              chapterKey: `${item.id}__${ch.id}`,
-              num: chNum,
-              numFloat: parseFloat(chNum) || 0,
-              title: `Capítulo ${chNum}${chTitle}`,
-              lang: (attr.translatedLanguage || 'es').toUpperCase(),
-              group,
-              pagesCount: attr.pages || 0,
-              isDemo: false
-            };
-          });
-        } catch {}
-      }
+        const selectedLang = document.getElementById('online-lang-select').value;
 
-      if (chapters.length === 0) {
-        chapters = [1, 2, 3].map(n => ({
-          id: `demo_${item.id}_${n}`,
-          chapterKey: `${item.id}__demo_${n}`,
-          num: String(n),
-          numFloat: n,
-          title: `Capítulo ${n} — Vista Previa Ilustrada (${item.title})`,
-          lang: 'ES',
-          group: 'KuroReader Demo Engine',
-          pagesCount: 5,
-          isDemo: true
-        }));
+        async function fetchAllFeedChapters(langFilter) {
+          const collected = [];
+          const pageSize = 100;
+          let offset = 0;
+          let totalAvailable = Infinity;
+
+          while (offset < totalAvailable && offset < 1000) {
+            const params = new URLSearchParams({
+              limit: String(pageSize),
+              offset: String(offset),
+              'order[chapter]': 'asc',
+              'includes[]': 'scanlation_group'
+            });
+            if (langFilter && langFilter !== 'all') {
+              params.append('translatedLanguage[]', langFilter);
+              if (langFilter === 'es') {
+                params.append('translatedLanguage[]', 'es-la');
+              }
+            }
+            const feedUrl = `https://api.mangadex.org/manga/${mdId}/feed?${params.toString()}`;
+            const feedJson = await fetchWithCorsFallback(feedUrl);
+            const batch = feedJson?.data || [];
+            totalAvailable = typeof feedJson?.total === 'number' ? feedJson.total : batch.length;
+
+            for (const ch of batch) {
+              const attr = ch.attributes || {};
+              const chNum = attr.chapter || '0';
+              const chTitle = attr.title ? ` — ${attr.title}` : '';
+              const group = (ch.relationships || []).find(r => r.type === 'scanlation_group')?.attributes?.name || 'Scanlation';
+              collected.push({
+                id: ch.id,
+                chapterKey: `${item.id}__${ch.id}`,
+                num: chNum,
+                numFloat: parseFloat(chNum) || 0,
+                title: `Capítulo ${chNum}${chTitle}`,
+                lang: (attr.translatedLanguage || 'es').toUpperCase(),
+                group,
+                pagesCount: attr.pages || 0,
+                isDemo: false
+              });
+            }
+
+            if (batch.length < pageSize) break;
+            offset += pageSize;
+          }
+
+          return collected;
+        }
+
+        try {
+          chapters = await fetchAllFeedChapters(selectedLang);
+          if (chapters.length === 0 && selectedLang !== 'all') {
+            chapters = await fetchAllFeedChapters('all');
+          }
+        } catch {}
       }
 
       state.modalChapters = chapters;
       await refreshOfflineCacheMap();
+
+      if (chapters.length === 0) {
+        document.getElementById('modal-chapters-count').textContent = '0 capítulos públicos encontrados';
+        document.getElementById('modal-chapters-list').innerHTML = `
+          <div class="py-8 px-4 text-center space-y-3 bg-surface border border-border rounded-xl">
+            <p class="text-sm font-semibold text-white">No hay capítulos cargados en MangaDex para esta obra</p>
+            <p class="text-xs text-zinc-400 max-w-md mx-auto">Esta ficha proviene del catálogo de metadatos o no tiene capítulos subidos en ese idioma. Puedes probar otra obra o abrir el Capítulo Demo.</p>
+            <button type="button" onclick="closeSeriesModal(); launchDemoChapter();" class="px-4 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-indigo-200 text-xs font-semibold">Abrir Capítulo Demo</button>
+          </div>
+        `;
+        return;
+      }
+
       renderModalChaptersList();
     }
 
@@ -1135,9 +1140,9 @@
             <div onclick="openOnlineChapter(${idx})" class="flex-1 min-w-0 cursor-pointer">
               <div class="flex items-center gap-2">
                 <span class="text-xs sm:text-sm font-bold ${isRead ? 'text-zinc-500' : 'text-white'} truncate">${ch.title}</span>
-                <span class="px-1.5 py-0.2 text-[10px] font-bold rounded bg-zinc-800 text-zinc-300 shrink-0">${ch.lang}</span>
-                ${isRead ? '<span class="px-1.5 py-0.2 text-[10px] font-semibold rounded bg-indigo-500/20 text-indigo-300 shrink-0">Leído</span>' : ''}
-                ${isSavedOffline ? '<span class="px-1.5 py-0.2 text-[10px] font-semibold rounded bg-emerald-500/20 text-emerald-400 shrink-0">Offline ✓</span>' : ''}
+                <span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-zinc-800 text-zinc-300 shrink-0">${ch.lang}</span>
+                ${isRead ? '<span class="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-indigo-500/20 text-indigo-300 shrink-0">Leído</span>' : ''}
+                ${isSavedOffline ? '<span class="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-emerald-500/20 text-emerald-400 shrink-0">Offline ✓</span>' : ''}
               </div>
               <p class="text-[11px] text-zinc-400 mt-0.5 truncate">${ch.group} ${ch.pagesCount ? `• ${ch.pagesCount} págs.` : ''}</p>
             </div>
@@ -1177,11 +1182,11 @@
           <rect x="60" y="70" width="680" height="320" rx="12" fill="#1e1e2a" stroke="#2e2e3e" stroke-width="2"/>
           <text x="400" y="185" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="30" text-anchor="middle">${seriesTitle.substring(0, 28)}</text>
           <text x="400" y="235" fill="${accentColor}" font-family="sans-serif" font-weight="bold" font-size="22" text-anchor="middle">${chapterTitle.substring(0, 36)}</text>
-          <text x="400" y="285" fill="#a1a1aa" font-family="sans-serif" font-size="18" text-anchor="middle">Página ${i + 1} de 5 — Formato Webtoon / Manga</text>
+          <text x="400" y="285" fill="#a1a1aa" font-family="sans-serif" font-size="18" text-anchor="middle">Página ${i + 1} de 5 — Formato Webtoon y Manga</text>
           <polygon points="120,440 680,440 640,760 120,720" fill="#181822" stroke="${accentColor}" stroke-width="3"/>
-          <text x="400" y="610" fill="#e4e4e7" font-family="sans-serif" font-size="24" text-anchor="middle">« El lector ajusta automáticamente el ancho y guarda tu progreso »</text>
+          <text x="400" y="610" fill="#e4e4e7" font-family="sans-serif" font-size="24" text-anchor="middle">El lector ajusta el ancho y guarda tu progreso</text>
           <rect x="60" y="810" width="680" height="350" rx="12" fill="#1a1a24" stroke="#3f3f46" stroke-width="2"/>
-          <text x="400" y="990" fill="#71717a" font-family="sans-serif" font-size="20" text-anchor="middle">Usa el botón "Descargar" o ".CBZ" para guardar este capítulo sin internet</text>
+          <text x="400" y="990" fill="#71717a" font-family="sans-serif" font-size="20" text-anchor="middle">Usa Descargar o .CBZ para guardar este capítulo sin internet</text>
         </svg>`;
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       });
@@ -1255,7 +1260,7 @@
 
         await saveChapterToIndexedDB(record);
         await refreshOfflineCacheMap();
-        showToast(`¡Guardado offline! ${chapterObj.title}`, 'success');
+        showToast(`Guardado offline: ${chapterObj.title}`, 'success');
         if (!document.getElementById('series-modal').classList.contains('hidden')) {
           renderModalChaptersList();
         }
@@ -1505,7 +1510,7 @@
       }).sort((a, b) => naturalSort(a.title, b.title));
 
       if (chapters.length === 0) {
-        showToast('No se encontraron imágenes válidas o archivos .CBZ', 'warning');
+        showToast('No se encontraron imágenes válidas ni archivos .CBZ', 'warning');
         return;
       }
 
@@ -1576,7 +1581,7 @@
           document.getElementById('reader-offline-pill').classList.add('hidden');
         }
         renderReaderPages(startPage);
-      } catch (err) {
+      } catch {
         showToast('Usando vista previa ilustrada por límite de red', 'warning');
         state.reader.pages = generateDemoPages(series.title, ch.title);
         state.reader.isOfflineSaved = false;
@@ -1749,7 +1754,7 @@
       const total = state.reader.pages.length || 1;
       const cur = state.reader.currentPage;
       const pct = Math.round((cur / total) * 100);
-      document.getElementById('reader-page-counter').textContent = `Pág. ${cur} / ${total}`;
+      document.getElementById('reader-page-counter').textContent = `Pág. ${cur} de ${total}`;
       document.getElementById('reader-percent-label').textContent = `${pct}%`;
 
       document.getElementById('btn-prev-chapter').disabled = state.reader.currentChapterIndex <= 0;
@@ -1900,7 +1905,7 @@
             <p class="text-[11px] text-zinc-400 truncate">${item.chapterTitle}</p>
             <div class="space-y-1">
               <div class="flex justify-between text-[10px] text-zinc-400">
-                <span>Pág. ${item.page}/${item.totalPages}</span>
+                <span>Pág. ${item.page} de ${item.totalPages}</span>
                 <span class="text-accent font-semibold">${item.percent}%</span>
               </div>
               <div class="w-full h-1.5 bg-obsidian rounded-full overflow-hidden">
@@ -1942,7 +1947,7 @@
           <div onclick="closeHistoryModal(); resumeFromHistory('${h.seriesId}')" class="p-3 rounded-xl bg-surface hover:bg-zinc-800 border border-border flex items-center justify-between gap-3 cursor-pointer">
             <div class="min-w-0">
               <h4 class="text-xs sm:text-sm font-bold text-white truncate">${h.seriesTitle}</h4>
-              <p class="text-[11px] text-zinc-400 truncate">${h.chapterTitle} • Pág. ${h.page}/${h.totalPages} (${h.percent}%)</p>
+              <p class="text-[11px] text-zinc-400 truncate">${h.chapterTitle} • Pág. ${h.page} de ${h.totalPages} (${h.percent}%)</p>
             </div>
             <span class="px-2.5 py-1 rounded-lg bg-accent/20 text-accent text-xs font-semibold shrink-0">Continuar</span>
           </div>
