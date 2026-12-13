@@ -85,7 +85,6 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-accent selection:text-white">
 
-  <!-- ==================== NAVBAR PRINCIPAL ==================== -->
   <header id="main-header" class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="switchTab('servers')">
@@ -132,7 +131,6 @@
     </div>
   </header>
 
-  <!-- ==================== MODAL INSTRUCCIONES INSTALACIÓN PWA ==================== -->
   <div id="install-guide-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-panel border border-border rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
@@ -165,10 +163,8 @@
     </div>
   </div>
 
-  <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
 
-    <!-- SECCIÓN: CONTINUAR LEYENDO -->
     <section id="continue-reading-section" class="hidden space-y-3">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
@@ -180,7 +176,6 @@
       <div id="continue-reading-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ==================== PESTAÑA 1: SERVIDORES ONLINE ==================== -->
     <section id="view-servers" class="space-y-6">
       <div class="bg-gradient-to-r from-panel via-surface to-panel border border-border rounded-2xl p-5 sm:p-6 shadow-xl">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -231,11 +226,8 @@
       </div>
 
       <div id="servers-status-banner" class="hidden rounded-xl p-4 border text-sm flex items-center justify-between gap-3"></div>
-
-      <!-- Grid de Resultados Online -->
       <div id="online-results-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5"></div>
 
-      <!-- Paginación del Catálogo -->
       <div id="catalog-pagination-bar" class="hidden flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
         <span id="catalog-page-info" class="text-xs text-zinc-400">Mostrando 0 títulos</span>
         <button id="btn-load-more-catalog" onclick="loadMoreCatalogPage()" class="px-5 py-2.5 rounded-xl bg-panel hover:bg-zinc-800 border border-border text-xs sm:text-sm font-semibold text-white flex items-center gap-2 transition-colors">
@@ -245,7 +237,6 @@
       </div>
     </section>
 
-    <!-- ==================== PESTAÑA 2: LECTURA LOCAL ==================== -->
     <section id="view-local" class="hidden space-y-6">
       <div class="bg-panel border border-border rounded-2xl p-6 sm:p-8">
         <div class="max-w-2xl mx-auto text-center space-y-3">
@@ -298,7 +289,6 @@
       </div>
     </section>
 
-    <!-- ==================== PESTAÑA 3: DESCARGAS / OFFLINE ==================== -->
     <section id="view-downloads" class="hidden space-y-6">
       <div class="bg-panel border border-border rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="space-y-1">
@@ -329,7 +319,6 @@
 
   </main>
 
-  <!-- ==================== MODAL: DETALLE DE OBRA Y CAPÍTULOS ==================== -->
   <div id="series-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
     <div class="bg-panel border border-border rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="p-4 sm:p-5 border-b border-border flex items-start justify-between gap-4 bg-surface">
@@ -370,7 +359,6 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: HISTORIAL DE LECTURA ==================== -->
   <div id="history-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
     <div class="bg-panel border border-border rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="p-4 sm:p-5 border-b border-border flex items-center justify-between bg-surface">
@@ -386,7 +374,6 @@
     </div>
   </div>
 
-  <!-- ==================== VISOR INMERSIVO ==================== -->
   <div id="reader-overlay" class="fixed inset-0 z-50 hidden bg-black flex flex-col">
     <div id="reader-top-bar" class="fixed top-0 inset-x-0 z-20 bg-obsidian/92 backdrop-blur-md border-b border-border/80 px-3 sm:px-6 h-14 flex items-center justify-between gap-2 transition-transform duration-300">
       <div class="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -456,9 +443,8 @@
   <div id="toast-container" class="fixed bottom-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
-    // =========================================================================
-    // 0. CONFIGURACIÓN PWA
-    // =========================================================================
+    const APPS_SCRIPT_PROXY = 'https://script.google.com/macros/s/AKfycbylwUzRpdDmwCbLLygrXIJd7liV6-mINt4wl36H5pBANQ4CUeFI40-6gkbX5ia4ldxt/exec';
+
     let deferredInstallPrompt = null;
 
     function initPwaSupport() {
@@ -471,7 +457,7 @@
         </defs>
         <rect width="512" height="512" rx="112" fill="#09090b"/>
         <rect x="36" y="36" width="440" height="440" rx="88" fill="url(#g)"/>
-        <path d="M148 156c0-15 12-28 28-28h64c22 0 40 18 40 40v204c0-15-12-28-28-28h-76c-15 0-28-12-28-28V156zm216 0c0-15-12-28-28-28h-64c-22 0-40 18-40 40v204c0-15 12-28 28-28h76c15 0 28-12 28-28V156z" fill="#ffffff"/>
+        <path d="M148 156c0-15 12-28 28-28h64c22 0 40 18 40 40v204c0-15-12-28-28-28h-76c-15 0-28-12-28-28V156zm216 0c0-15-12-28-28-28h-64c-22 0-40 18-40 40v204c0-15-12-28-28-28h76c15 0 28-12 28-28V156z" fill="#ffffff"/>
       </svg>`;
       const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
 
@@ -550,9 +536,6 @@
       }
     }
 
-    // =========================================================================
-    // 1. GESTIÓN DE ALMACENAMIENTO OFFLINE (INDEXEDDB)
-    // =========================================================================
     const DB_NAME = 'KuroReaderOfflineDB';
     const DB_VERSION = 1;
     const STORE_CHAPTERS = 'offline_chapters';
@@ -630,9 +613,6 @@
       });
     }
 
-    // =========================================================================
-    // 2. ESTADO GLOBAL Y PERSISTENCIA
-    // =========================================================================
     const STORAGE_KEY_HISTORY = 'kuroreader_history_v2';
     const STORAGE_KEY_READ_CHAPTERS = 'kuroreader_read_chapters_v2';
     const STORAGE_KEY_PREFS = 'kuroreader_prefs_v2';
@@ -711,33 +691,20 @@
       }
     }
 
-    // =========================================================================
-    // 3. UTILIDADES DE RED MULTI-SERVIDOR Y TUNELIZACIÓN CORS
-    // =========================================================================
     async function fetchJsonSmart(url, options = {}) {
+      if (APPS_SCRIPT_PROXY && APPS_SCRIPT_PROXY.startsWith('http')) {
+        try {
+          const gasUrl = `${APPS_SCRIPT_PROXY}?url=${encodeURIComponent(url)}`;
+          const res = await fetch(gasUrl, { signal: AbortSignal.timeout(12000) });
+          if (res.ok) return await res.json();
+        } catch {}
+      }
+
       try {
-        const directRes = await fetch(url, { ...options, signal: AbortSignal.timeout(6000) });
+        const directRes = await fetch(url, { ...options, signal: AbortSignal.timeout(6500) });
         if (directRes.ok) return await directRes.json();
       } catch {}
 
-      const proxies = [
-        (u) => `https://api.allorigins.win/get?url=${encodeURIComponent(u)}`,
-        (u) => `https://corsproxy.io/?${encodeURIComponent(u)}`,
-        (u) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`
-      ];
-
-      for (let i = 0; i < proxies.length; i++) {
-        try {
-          const proxiedUrl = proxies[i](url);
-          const res = await fetch(proxiedUrl, { signal: AbortSignal.timeout(9000) });
-          if (!res.ok) continue;
-          const raw = await res.json();
-          if (i === 0 && raw && typeof raw.contents === 'string') {
-            return JSON.parse(raw.contents);
-          }
-          return raw;
-        } catch {}
-      }
       throw new Error('Servidor remoto no disponible');
     }
 
@@ -772,9 +739,6 @@
       }, 3200);
     }
 
-    // =========================================================================
-    // 4. NAVEGACIÓN ENTRE PESTAÑAS
-    // =========================================================================
     function switchTab(tabName) {
       state.activeTab = tabName;
       ['servers', 'local', 'downloads'].forEach(t => {
@@ -795,9 +759,6 @@
       lucide.createIcons();
     }
 
-    // =========================================================================
-    // 5. CATÁLOGO MULTI-SERVIDOR CON PAGINACIÓN (COMICK + MANGADEX + ANILIST + MAL)
-    // =========================================================================
     async function searchComick(query, page = 1) {
       const params = new URLSearchParams({
         page: String(page),
@@ -874,7 +835,6 @@
       const gql = `
         query ($search: String, $page: Int, $sort: [MediaSort]) {
           Page(page: $page, perPage: 25) {
-            pageInfo { hasNextPage }
             media(search: $search, type: MANGA, sort: $sort, isAdult: false) {
               id
               title { romaji english native }
@@ -1080,9 +1040,6 @@
       fetchCatalogMultiAPI(q, true);
     }
 
-    // =========================================================================
-    // 6. RESOLUCIÓN DE CAPÍTULOS (COMICK + MANGADEX PAGINADO)
-    // =========================================================================
     async function fetchChaptersFromComick(item, langFilter) {
       let hid = item.comickHid;
       if (!hid) {
@@ -1317,9 +1274,6 @@
       document.getElementById('series-modal').classList.add('hidden');
     }
 
-    // =========================================================================
-    // 7. OBTENCIÓN DE PÁGINAS (COMICK, MANGADEX, DEMO) Y EXPORTACIÓN .CBZ
-    // =========================================================================
     function generateDemoPages(seriesTitle, chapterTitle) {
       const colors = ['#f43f5e', '#8b5cf6', '#06b6d4', '#10b981', '#f59e0b'];
       return colors.map((accentColor, i) => {
@@ -1379,7 +1333,7 @@
           reader.readAsDataURL(blob);
         });
       } catch {
-        const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(url)}`;
+        const proxyUrl = `${APPS_SCRIPT_PROXY}?url=${encodeURIComponent(url)}`;
         const res = await fetch(proxyUrl);
         const blob = await res.blob();
         return await new Promise((resolve) => {
@@ -1485,9 +1439,6 @@
       showToast('Archivo .CBZ descargado', 'success');
     }
 
-    // =========================================================================
-    // 8. PESTAÑA DESCARGAS / OFFLINE UI
-    // =========================================================================
     async function refreshOfflineCacheMap() {
       const all = await getAllOfflineChapters();
       const map = {};
@@ -1587,9 +1538,6 @@
       refreshOfflineLibraryUI();
     }
 
-    // =========================================================================
-    // 9. LECTOR LOCAL (CARPETAS, IMÁGENES, .CBZ / .ZIP)
-    // =========================================================================
     const dropzone = document.getElementById('local-dropzone');
     ['dragenter', 'dragover'].forEach(evt => {
       dropzone.addEventListener(evt, (e) => {
@@ -1703,9 +1651,6 @@
       document.getElementById('local-library-container').classList.add('hidden');
     }
 
-    // =========================================================================
-    // 10. VISOR INMERSIVO Y SEGUIMIENTO DE PROGRESO
-    // =========================================================================
     async function openOnlineChapter(sortedIdx, startPage = 1) {
       const sorted = [...state.modalChapters].sort((a, b) =>
         state.sortAscending ? a.numFloat - b.numFloat : b.numFloat - a.numFloat
@@ -2043,9 +1988,6 @@
       }
     });
 
-    // =========================================================================
-    // 11. CONTINUAR LEYENDO E HISTORIAL
-    // =========================================================================
     function renderContinueReading() {
       const history = getHistory();
       const section = document.getElementById('continue-reading-section');
@@ -2127,9 +2069,6 @@
       showToast('Historial eliminado', 'info');
     }
 
-    // =========================================================================
-    // 12. INICIALIZACIÓN
-    // =========================================================================
     window.addEventListener('DOMContentLoaded', async () => {
       initPwaSupport();
       lucide.createIcons();
